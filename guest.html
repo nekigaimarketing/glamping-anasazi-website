@@ -2247,10 +2247,10 @@
             <!-- SPEI Panel -->
             <div id="pgPanelSpei" class="pg-panel on">
                 <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:0.85rem;line-height:1.6;margin-bottom:14px;">
-                    <div><strong>Banco:</strong> BBVA Bancomer</div>
-                    <div><strong>Beneficiario:</strong> Glamping Anasazi S.A.P.I. de C.V.</div>
+                    <div><strong>Banco:</strong> <span id="speiBankName">BBVA Bancomer</span></div>
+                    <div><strong>Beneficiario:</strong> <span id="speiBankHolder">Grupo Befued S.A. de C.V.</span></div>
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;background:var(--cream);padding:6px 10px;border-radius:8px;">
-                        <span><strong>CLABE:</strong> <span id="clabeNum">012 180 01538291048 2</span></span>
+                        <span><strong>CLABE:</strong> <span id="clabeNum">012180015948372619</span></span>
                         <button type="button" onclick="copyClabe()" style="background:none;border:none;color:var(--accent);font-weight:700;font-size:0.75rem;cursor:pointer;">COPIAR</button>
                     </div>
                     <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);">Referencia: <strong id="speiRefCode">CABAÑA-3</strong></div>
@@ -2329,20 +2329,22 @@
 
                 <div class="form-group">
                     <label class="form-label">Nombre del Huésped Titular:</label>
-                    <input type="text" id="loginGuestName" class="form-control" placeholder="Ej. Roberto Gómez" value="Roberto Gómez" required>
+                    <input type="text" id="loginGuestName" class="form-control" placeholder="Ej. Carlos Demo" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Teléfono WhatsApp o Correo:</label>
-                    <input type="text" id="loginGuestPhone" class="form-control" placeholder="Ej. 656 123 4567" value="656 123 4567" required>
+                    <label class="form-label">Teléfono WhatsApp de tu Reserva:</label>
+                    <input type="text" id="loginGuestPhone" class="form-control" placeholder="Ej. 656 123 4567" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">PIN o Últimos 4 dígitos de Reserva:</label>
-                    <input type="password" id="loginGuestPin" class="form-control" placeholder="••••" value="1234" maxlength="6" required>
+                    <label class="form-label">PIN de Acceso o Últimos 4 dígitos de tu Teléfono (opcional):</label>
+                    <input type="password" id="loginGuestPin" class="form-control" placeholder="Ej. 9760" maxlength="6">
                 </div>
 
-                <button type="submit" class="btn-checkout-confirm" style="margin-top:10px;">
+                <div id="guestLoginError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:10px 12px;font-size:0.82rem;margin-bottom:10px;line-height:1.4;"></div>
+
+                <button type="submit" id="guestLoginSubmitBtn" class="btn-checkout-confirm" style="margin-top:10px;">
                     <span>Entrar a mi Oasis</span>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
@@ -2424,23 +2426,97 @@
             renderActiveRequestsList();
         });
 
+        // ═══════════════════ KEPLEAD BACKEND CONFIG (WF7-HTL-3) ═══════════════════
+        const KEPLEAD_GUEST_API = 'https://n8n.keplead.com/webhook/wf7-htl-3-guest-orders';
+        const KEPLEAD_TENANT_ID = 'glamping-anasazi';
+
+        async function callKepleadGuestApi(payload) {
+            const res = await fetch(KEPLEAD_GUEST_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tenant_id: KEPLEAD_TENANT_ID, ...payload })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            return data;
+        }
+
+        function mapBackendRequestsToUi(requestsList, guestObj) {
+            if (!Array.isArray(requestsList)) return;
+            const cabinId = guestObj.cabinId || 'G-01';
+            const mappedActive = requestsList.map(r => ({
+                id: 'nc-' + (r.Id || r.id || Date.now()),
+                backendId: r.Id || r.id,
+                title: r.request_summary || r.title || 'Solicitud de huésped',
+                amount: Number(r.total_amount) || 0,
+                paymentStatus: r.payment_method === 'free'
+                    ? 'free'
+                    : (r.payment_status === 'paid' ? 'app_prepaid' : (r.payment_method === 'cash_on_delivery' ? 'cash_on_delivery' : 'unpaid_checkout')),
+                time: r.CreatedAt ? new Date(r.CreatedAt).toLocaleString('es-MX', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Reciente',
+                status: r.status || 'pending',
+                category: r.category || 'concierge'
+            }));
+            localStorage.setItem(`anasazi_active_requests_${cabinId}`, JSON.stringify(mappedActive));
+
+            const stayTotal = Number(guestObj.total_amount) || 3000;
+            const stayPaid = Number(guestObj.amount_paid) || 0;
+            const stayBalance = Number(guestObj.balance_due) ?? Math.max(0, stayTotal - stayPaid);
+            const dateRange = (guestObj.checkin_date && guestObj.checkout_date)
+                ? `${guestObj.checkin_date} → ${guestObj.checkout_date}`
+                : 'Estancia Activa';
+
+            const folioRows = [
+                {
+                    id: 'stay-base',
+                    date: dateRange,
+                    concept: `Hospedaje — ${guestObj.cabinName}`,
+                    type: stayBalance > 0 ? `Estancia (Pagado: $${stayPaid.toLocaleString()} MXN)` : 'Estancia',
+                    amount: stayBalance > 0 ? stayBalance : stayTotal,
+                    paymentStatus: stayBalance > 0 ? 'unpaid_checkout' : 'prepaid_reservation'
+                },
+                ...mappedActive.filter(r => r.amount > 0).map(r => ({
+                    id: 'folio-' + r.id,
+                    requestId: r.id,
+                    date: r.time,
+                    concept: r.title,
+                    type: r.category === 'food' || r.category === 'kitchen' ? 'Room Service' : (r.category === 'spa' ? 'Spa & Bienestar' : 'Extra / Concierge'),
+                    amount: r.amount,
+                    paymentStatus: r.paymentStatus
+                }))
+            ];
+            guestFolioCharges = folioRows;
+            localStorage.setItem(`anasazi_folio_${cabinId}`, JSON.stringify(folioRows));
+            renderFolioTable();
+            renderActiveRequestsList();
+        }
+
         // ═══════════════════ AUTHENTICATION SYSTEM ═══════════════════
         function initGuestAuth() {
+            // Check URL parameters first (e.g. ?cabin=G-01&phone=5216561234567&guest=Carlos)
+            const urlParams = new URLSearchParams(window.location.search);
+            const cabinParam = urlParams.get('cabin') || urlParams.get('cabaña');
+            const guestNameParam = urlParams.get('guest') || urlParams.get('name') || urlParams.get('nombre');
+            const phoneParam = urlParams.get('phone') || urlParams.get('tel') || '';
+
+            if (cabinParam && phoneParam) {
+                const cabinId = cabinParam.startsWith('G-') ? cabinParam : (cabinParam.length === 1 ? `G-0${cabinParam}` : `G-${cabinParam}`);
+                verifyAndApplyLiveGuest({ cabin_id: cabinId, phone: phoneParam, guest_name: guestNameParam || '' }, true);
+                return;
+            }
+
             const savedSession = localStorage.getItem('anasazi_guest_session');
             if (savedSession) {
                 try {
                     currentGuest = JSON.parse(savedSession);
                     applyGuestSession(currentGuest);
+                    if (currentGuest.deal_id) {
+                        refreshLiveFolio(currentGuest);
+                    }
                     return;
                 } catch(e) {
                     console.error('Error parsing session', e);
                 }
             }
-
-            // Check URL parameters (e.g. ?cabin=3&guest=Roberto+Gomez)
-            const urlParams = new URLSearchParams(window.location.search);
-            const cabinParam = urlParams.get('cabin') || urlParams.get('cabaña');
-            const guestNameParam = urlParams.get('guest') || urlParams.get('name') || urlParams.get('nombre');
 
             if (cabinParam) {
                 const cabinId = cabinParam.startsWith('G-') ? cabinParam : (cabinParam.length === 1 ? `G-0${cabinParam}` : `G-${cabinParam}`);
@@ -2453,6 +2529,112 @@
             document.getElementById('guestLoginModal').style.display = 'flex';
         }
 
+        async function refreshLiveFolio(guest) {
+            try {
+                const res = await callKepleadGuestApi({
+                    action: 'get_folio',
+                    deal_id: guest.deal_id,
+                    phone: guest.phone,
+                    cabin_id: guest.cabinId
+                });
+                if (res && res.success) {
+                    if (res.payment_config) {
+                        currentGuest.payment_config = res.payment_config;
+                        localStorage.setItem('anasazi_guest_session', JSON.stringify(currentGuest));
+                        applyPaymentConfigToModal(res.payment_config);
+                    }
+                    if (Array.isArray(res.requests)) {
+                        mapBackendRequestsToUi(res.requests, currentGuest);
+                    }
+                }
+            } catch (err) {
+                console.warn('Live folio sync skipped:', err.message);
+            }
+        }
+
+        function applyPaymentConfigToModal(cfg) {
+            if (!cfg) return;
+            const bankEl = document.getElementById('speiBankName');
+            const holderEl = document.getElementById('speiBankHolder');
+            const clabeEl = document.getElementById('clabeNum');
+            if (bankEl && cfg.bank_name) bankEl.textContent = cfg.bank_name;
+            if (holderEl && cfg.bank_holder) holderEl.textContent = cfg.bank_holder;
+            if (clabeEl && cfg.bank_clabe) clabeEl.textContent = cfg.bank_clabe;
+        }
+
+        async function verifyAndApplyLiveGuest(credentials, silentFallback) {
+            const errBox = document.getElementById('guestLoginError');
+            const submitBtn = document.getElementById('guestLoginSubmitBtn');
+            if (errBox) errBox.style.display = 'none';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.querySelector('span').textContent = 'Verificando reserva...';
+            }
+
+            try {
+                const res = await callKepleadGuestApi({
+                    action: 'guest_login',
+                    cabin_id: credentials.cabin_id,
+                    guest_name: credentials.guest_name,
+                    phone: credentials.phone,
+                    pin: credentials.pin || ''
+                });
+
+                if (res && res.authenticated && res.guest) {
+                    const g = res.guest;
+                    const cabinId = g.room_id || credentials.cabin_id || 'G-01';
+                    const isRooftop = String(g.room_name || cabinId).toLowerCase().includes('rooftop') || ['G-07','G-08','G-09','G-10'].includes(cabinId);
+                    const guestData = {
+                        deal_id: g.deal_id || g.deal_record_id,
+                        deal_record_id: g.deal_record_id,
+                        contact_id: g.contact_id || '',
+                        cabinId: cabinId,
+                        cabinName: g.room_name || credentials.cabinName || `Glamping Anasazi (${cabinId})`,
+                        name: g.guest_name || credentials.guest_name || 'Huésped Anasazi',
+                        phone: g.phone || credentials.phone || '',
+                        checkin_date: g.checkin_date || '',
+                        checkout_date: g.checkout_date || '',
+                        total_amount: Number(g.total_amount) || 0,
+                        amount_paid: Number(g.amount_paid) || 0,
+                        balance_due: Number(g.balance_due) || 0,
+                        payment_config: res.payment_config || {},
+                        category: isRooftop ? 'Rooftop' : 'Suite',
+                        verified: true,
+                        loginTime: new Date().toISOString()
+                    };
+                    applyGuestSession(guestData);
+                    applyPaymentConfigToModal(res.payment_config);
+                    mapBackendRequestsToUi(res.requests || [], guestData);
+                    document.getElementById('guestLoginModal').style.display = 'none';
+                    showToast(`✨ ¡Bienvenido a tu santuario, ${guestData.name.split(' ')[0]}!`);
+                    return true;
+                }
+
+                if (silentFallback) {
+                    document.getElementById('guestLoginModal').style.display = 'flex';
+                    return false;
+                }
+
+                if (errBox) {
+                    errBox.textContent = res?.message || 'No encontramos una reserva activa con ese teléfono/cabaña. Verifica tus datos o usa uno de los accesos de demostración.';
+                    errBox.style.display = 'block';
+                }
+                return false;
+            } catch (err) {
+                console.error('Guest login error:', err);
+                if (errBox) {
+                    errBox.textContent = 'No pudimos conectar con el servidor de reservas en este momento. Intenta de nuevo en unos segundos.';
+                    errBox.style.display = 'block';
+                }
+                return false;
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.querySelector('span').textContent = 'Entrar a mi Oasis';
+                }
+            }
+        }
+
         function initUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
             const tabParam = urlParams.get('tab');
@@ -2461,7 +2643,7 @@
             }
         }
 
-        function handleGuestLoginSubmit(e) {
+        async function handleGuestLoginSubmit(e) {
             e.preventDefault();
             const cabinSelect = document.getElementById('loginCabinSelect');
             const cabinId = cabinSelect.value;
@@ -2470,19 +2652,13 @@
             const guestPhone = document.getElementById('loginGuestPhone').value.trim();
             const guestPin = document.getElementById('loginGuestPin').value.trim();
 
-            const guestData = {
-                cabinId: cabinId,
+            await verifyAndApplyLiveGuest({
+                cabin_id: cabinId,
                 cabinName: cabinName,
-                name: guestName,
+                guest_name: guestName,
                 phone: guestPhone,
-                pin: guestPin,
-                category: cabinId.includes('07') || cabinId.includes('08') || cabinId.includes('09') || cabinId.includes('10') ? 'Rooftop' : 'Suite',
-                loginTime: new Date().toISOString()
-            };
-
-            applyGuestSession(guestData);
-            document.getElementById('guestLoginModal').style.display = 'none';
-            showToast(`✨ ¡Bienvenido a tu santuario, ${guestName.split(' ')[0]}!`);
+                pin: guestPin
+            }, false);
         }
 
         function quickLoginDemo(cabinId, name, phone, cat) {
@@ -2708,56 +2884,63 @@
             const title = itemSummaryList.join(', ');
             const guest = currentGuest || { cabinId: 'G-03', cabinName: 'Glamping Anasazi 3 (Suite)', name: 'Roberto Gómez', phone: '656 123 4567' };
 
-            // Create payload for KepLead & Folio
-            const newOrder = {
-                id: 'ord-' + Date.now(),
-                tenant_id: 'glamping-anasazi',
-                cabin_id: guest.cabinId,
-                cabin_name: guest.cabinName,
-                guest_name: guest.name,
-                guest_phone: guest.phone,
-                request_type: 'kitchen',
-                title: title,
-                amount: totalMonto,
-                payment_status: paymentMethod, // 'unpaid_checkout', 'app_prepaid', 'cash_on_delivery'
-                status: 'pending',
-                notes: deliveryNote,
-                assigned_to: 'Cocina Black Olive',
-                created_at: new Date().toISOString()
+            const finalizeCartOrder = (finalPaymentMethod) => {
+                const orderId = 'ord-' + Date.now();
+                const newOrder = {
+                    id: orderId,
+                    tenant_id: KEPLEAD_TENANT_ID,
+                    cabin_id: guest.cabinId,
+                    cabin_name: guest.cabinName,
+                    guest_name: guest.name,
+                    guest_phone: guest.phone,
+                    request_type: 'kitchen',
+                    category: 'kitchen',
+                    title: title,
+                    amount: totalMonto,
+                    payment_status: finalPaymentMethod,
+                    status: 'pending',
+                    notes: deliveryNote,
+                    assigned_to: 'Cocina Black Olive',
+                    created_at: new Date().toISOString()
+                };
+
+                addGuestActiveRequest({
+                    id: orderId,
+                    title: title,
+                    amount: totalMonto,
+                    paymentStatus: finalPaymentMethod,
+                    time: 'Hoy ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    status: 'pending',
+                    category: 'food'
+                });
+
+                addFolioEntry({
+                    id: 'folio-' + orderId,
+                    requestId: orderId,
+                    date: 'Hoy ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                    concept: title,
+                    type: 'Room Service (Cocina)',
+                    amount: totalMonto,
+                    paymentStatus: finalPaymentMethod.startsWith('paid_') ? 'app_prepaid' : finalPaymentMethod
+                });
+
+                syncOrderToKeplead(newOrder);
+
+                cart = {};
+                updateCartUI();
+                showToast('✅ ¡Orden enviada a cocina! Tiempo estimado: 25-35 min.');
             };
 
-            // Add to Active Requests
-            addGuestActiveRequest({
-                id: orderId,
-                title: title,
-                amount: totalMonto,
-                paymentStatus: paymentMethod,
-                time: 'Hoy ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                status: 'pending',
-                category: 'food'
-            });
+            if (paymentMethod === 'app_prepaid') {
+                toggleCartDrawer();
+                openPaymentGatewayModal(title, totalMonto, function(pgMethod) {
+                    finalizeCartOrder('paid_' + pgMethod);
+                });
+                return;
+            }
 
-            // Save to Folio Ledger
-            addFolioEntry({
-                id: 'folio-' + orderId,
-                requestId: orderId,
-                date: 'Hoy ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                concept: title,
-                type: 'Room Service (Cocina)',
-                amount: totalMonto,
-                paymentStatus: paymentMethod
-            });
-
-            // Dispatch to KepLead Queue in LocalStorage
-            syncOrderToKeplead(newOrder);
-
-            // Clear cart
-            cart = {};
-            updateCartUI();
             toggleCartDrawer();
-
-            // Notify Guest
-            showToast('✅ ¡Orden enviada a cocina! Tiempo estimado: 25-35 min.');
+            finalizeCartOrder(paymentMethod);
 
             // Optional direct WhatsApp ping to Kitchen/Reception
             const waText = encodeURIComponent(`🍽️ *NUEVA ORDEN ROOM SERVICE*\nCabaña: ${guest.cabinName}\nHuésped: ${guest.name}\n\n*Detalle:*\n${itemSummaryList.join('\n')}\n\n*Total:* $${totalMonto} MXN\n*Pago:* ${paymentMethod === 'unpaid_checkout' ? 'Cargar a Cabaña (Check-out)' : paymentMethod === 'app_prepaid' ? 'Pre-pagado en App' : 'Efectivo al recibir'}\n*Nota:* ${deliveryNote || 'Ninguna'}`);
@@ -2983,13 +3166,17 @@
         }
 
         // ═══════════════════ PASARELA DE PAGO ANASAZI ═══════════════════
+        let pendingPgAmount = 0;
+
         function openPaymentGatewayModal(concept, amount, callback) {
             pendingPgCallback = callback;
+            pendingPgAmount = Number(amount) || 0;
             document.getElementById('pgConceptLabel').textContent = concept;
-            document.getElementById('pgAmountDisplay').textContent = `$${amount.toLocaleString()} MXN`;
+            document.getElementById('pgAmountDisplay').textContent = `$${pendingPgAmount.toLocaleString()} MXN`;
             const guest = currentGuest || { cabinId: 'G-03' };
             const refCode = document.getElementById('speiRefCode');
-            if (refCode) refCode.textContent = (guest.cabinName || 'CABAÑA 3').toUpperCase();
+            if (refCode) refCode.textContent = (guest.cabinName || guest.cabinId || 'CABAÑA').toUpperCase();
+            if (guest.payment_config) applyPaymentConfigToModal(guest.payment_config);
             
             switchPgTab('spei');
             document.getElementById('paymentGatewayModal').style.display = 'flex';
@@ -3012,16 +3199,27 @@
         }
 
         function copyClabe() {
-            navigator.clipboard.writeText('012180015382910482');
+            const clabeText = (document.getElementById('clabeNum')?.textContent || '012180015948372619').replace(/\s+/g, '');
+            navigator.clipboard.writeText(clabeText);
             showToast('📋 CLABE copiada al portapapeles');
         }
 
         function finishPaymentGateway(method) {
+            if (method === 'paypal') {
+                const rawLink = currentGuest?.payment_config?.paypal_link || '';
+                if (rawLink) {
+                    let targetUrl = rawLink.trim();
+                    if (targetUrl.toLowerCase().includes('paypal.me') && pendingPgAmount > 0 && !targetUrl.endsWith('/' + pendingPgAmount)) {
+                        targetUrl = targetUrl.replace(/\/+$/, '') + '/' + pendingPgAmount + 'MXN';
+                    }
+                    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                }
+            }
             if (pendingPgCallback) {
                 pendingPgCallback(method);
             }
             closePaymentGatewayModal();
-            showToast(`✅ Pago registrado exitosamente (${method.toUpperCase()})`);
+            showToast(`✅ Pedido y método de pago registrados (${method.toUpperCase()})`);
         }
 
         // ═══════════════════ PAID REQUEST MODAL (LEÑA & EXTRAS) ═══════════════════
@@ -3412,8 +3610,8 @@
             }
         }
 
-        // ═══════════════════ SYNC WITH KEPLEAD BACKEND ═══════════════════
-        function syncOrderToKeplead(orderObj) {
+        // ═══════════════════ SYNC WITH KEPLEAD BACKEND (WF7-HTL-3) ═══════════════════
+        async function syncOrderToKeplead(orderObj) {
             try {
                 const queueKey = 'keplead_guest_requests_queue';
                 const currentQueue = JSON.parse(localStorage.getItem(queueKey) || '[]');
@@ -3421,6 +3619,38 @@
                 localStorage.setItem(queueKey, JSON.stringify(currentQueue));
             } catch(e) {
                 console.warn('LocalStorage queue error', e);
+            }
+
+            // Map UI payment status to WF7-HTL-3 payment_method enum
+            const rawPs = String(orderObj.payment_status || '').toLowerCase();
+            let mappedMethod = 'room_charge';
+            if ((Number(orderObj.amount) || 0) <= 0 || rawPs === 'free') mappedMethod = 'free';
+            else if (rawPs === 'paid_paypal' || rawPs === 'paypal') mappedMethod = 'paypal';
+            else if (rawPs === 'paid_spei' || rawPs === 'transfer') mappedMethod = 'transfer';
+            else if (rawPs === 'paid_card' || rawPs === 'app_prepaid') mappedMethod = 'app_prepaid';
+            else if (rawPs === 'cash_on_delivery' || rawPs === 'cash') mappedMethod = 'cash_on_delivery';
+            else mappedMethod = 'room_charge';
+
+            try {
+                const res = await callKepleadGuestApi({
+                    action: 'create_order',
+                    deal_id: currentGuest?.deal_id || '',
+                    contact_id: currentGuest?.contact_id || '',
+                    phone: orderObj.guest_phone || currentGuest?.phone || '',
+                    guest_name: orderObj.guest_name || currentGuest?.name || '',
+                    cabin_id: orderObj.cabin_id || currentGuest?.cabinId || '',
+                    room_name: orderObj.cabin_name || currentGuest?.cabinName || '',
+                    category: orderObj.category || orderObj.request_type || 'concierge',
+                    request_summary: orderObj.title + (orderObj.notes ? ` (Nota: ${orderObj.notes})` : ''),
+                    total_amount: Number(orderObj.amount) || 0,
+                    payment_method: mappedMethod,
+                    source: 'guest_portal'
+                });
+                if (res && res.success) {
+                    console.log('✅ Synced to KepLead WF7-HTL-3:', res.request?.Id || res);
+                }
+            } catch (err) {
+                console.warn('WF7-HTL-3 order sync warning (saved locally):', err.message);
             }
         }
 
