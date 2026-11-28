@@ -1632,23 +1632,22 @@
                                     <line x1="12" y1="20" x2="12.01" y2="20" />
                                 </svg>
                             </div>
-                            <span class="pass-card-label">Wi-Fi de Alta Velocidad</span>
+                            <span class="pass-card-label">Red Wi-Fi</span>
                         </div>
-                        <div class="pass-card-value">Anasazi_Guest_5G</div>
-                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Clave: <strong
-                                style="letter-spacing:0.05em;">desierto2026</strong></div>
+                        <div class="pass-card-value" id="wifiSsidDisplay">CountryRanch</div>
+                        <div id="wifiSubDisplay" style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Red del complejo Country Ranch · Conexión incluida</div>
                     </div>
-                    <button class="btn-copy" onclick="copyToClipboard('desierto2026', '¡Contraseña de Wi-Fi copiada!')">
+                    <button id="copyWifiBtn" class="btn-copy" onclick="copyWifiAccess()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                         </svg>
-                        Copiar Clave Wi-Fi
+                        Copiar Nombre de Red Wi-Fi
                     </button>
                 </div>
 
-                <!-- Digital Lock -->
+                <!-- Gate & Access Pass -->
                 <div class="pass-card">
                     <div>
                         <div class="pass-card-top">
@@ -1659,19 +1658,18 @@
                                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                                 </svg>
                             </div>
-                            <span class="pass-card-label">Chapa Digital Cabaña</span>
+                            <span class="pass-card-label">Portón Eléctrico (Country Ranch)</span>
                         </div>
-                        <div class="pass-card-value" id="doorLockCodeDisplay">8392 #</div>
-                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Digita el código
-                            seguido de tecla <strong>#</strong></div>
+                        <div class="pass-card-value" id="doorLockCodeDisplay">2302</div>
+                        <div id="doorLockSubDisplay" style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Portón automático · Llaves en mano al llegar · Guarda-llave check-out: <strong>0000</strong></div>
                     </div>
-                    <button class="btn-copy" onclick="copyToClipboard('8392#', '¡Código de chapa copiado!')">
+                    <button id="copyGateBtn" class="btn-copy" onclick="copyGateCode()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                         </svg>
-                        Copiar Código
+                        Copiar Clave del Portón
                     </button>
                 </div>
 
@@ -2009,7 +2007,7 @@
                     <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:14px;">Indicaciones visuales paso a
                         paso para acceder al complejo desde la carretera Panamericana hacia Samalayuca.</p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <a href="https://maps.google.com/?q=Samalayuca+Chihuahua+Glamping+Anasazi" target="_blank"
+                        <a href="https://maps.app.goo.gl/VKob731SbUP5bgix9?g_st=ipc" target="_blank"
                             class="btn-copy" style="width:auto;text-decoration:none;">
                             📍 Abrir en Google Maps
                         </a>
@@ -2835,6 +2833,9 @@
                         currentGuest.payment_config = res.payment_config;
                         applyPaymentConfigToModal(res.payment_config);
                     }
+                    if (res.access_config) {
+                        currentGuest.access_config = res.access_config;
+                    }
                     applyGuestSession(currentGuest, true);
                     if (Array.isArray(res.requests)) {
                         mapBackendRequestsToUi(res.requests, currentGuest);
@@ -2897,6 +2898,7 @@
                         amount_paid: paidAmt,
                         balance_due: balDue,
                         payment_config: res.payment_config || {},
+                        access_config: res.access_config || {},
                         category: isRooftop ? 'Rooftop' : 'Suite',
                         verified: true,
                         loginTime: new Date().toISOString()
@@ -3008,10 +3010,32 @@
                 waBtn.href = `https://wa.me/526562973553?text=${encodeURIComponent(msg)}`;
             }
 
-            // Generate personalized door lock code based on cabin number
-            const num = parseInt(String(guest.cabinId || '').replace(/\D/g, '')) || 3;
-            const doorCode = `${num * 1234 + 819}`.slice(-4) + ' #';
-            document.getElementById('doorLockCodeDisplay').textContent = doorCode;
+            // Real access configuration from NocoDB settings / WF7-HTL-3 (no fake formula PINs)
+            const ac = guest.access_config || {};
+            const gateCode = ac.gate_code || '2302';
+            const lockboxCode = ac.lockbox_code || '0000';
+            const wifiSsid = ac.wifi_ssid || 'CountryRanch';
+            const wifiPwd = ac.wifi_password || '';
+
+            const doorEl = document.getElementById('doorLockCodeDisplay');
+            if (doorEl) doorEl.textContent = gateCode;
+            const doorSubEl = document.getElementById('doorLockSubDisplay');
+            if (doorSubEl) {
+                doorSubEl.innerHTML = `Portón automático Country Ranch · Llaves en mano al llegar · Guarda-llave check-out: <strong>${lockboxCode}</strong>`;
+            }
+
+            const wifiEl = document.getElementById('wifiSsidDisplay');
+            if (wifiEl) wifiEl.textContent = wifiSsid;
+            const wifiSubEl = document.getElementById('wifiSubDisplay');
+            if (wifiSubEl) {
+                wifiSubEl.innerHTML = wifiPwd
+                    ? `Clave Wi-Fi: <strong style="letter-spacing:0.05em;">${wifiPwd}</strong>`
+                    : 'Red oficial del complejo Country Ranch';
+            }
+            const wifiBtn = document.getElementById('copyWifiBtn');
+            if (wifiBtn) {
+                wifiBtn.lastChild.textContent = wifiPwd ? ' Copiar Clave Wi-Fi' : ' Copiar Red Wi-Fi';
+            }
 
             // Update hero image if rooftop or suite
             const heroImg = document.getElementById('cabinHeroImg');
@@ -3980,6 +4004,18 @@
             } catch (err) {
                 console.warn('WF7-HTL-3 order sync warning (saved locally):', err.message);
             }
+        }
+
+        function copyGateCode() {
+            const code = (currentGuest?.access_config?.gate_code || document.getElementById('doorLockCodeDisplay')?.textContent || '2302').trim();
+            copyToClipboard(code, `¡Clave del portón (${code}) copiada!`);
+        }
+
+        function copyWifiAccess() {
+            const ac = currentGuest?.access_config || {};
+            const val = ac.wifi_password || ac.wifi_ssid || 'CountryRanch';
+            const label = ac.wifi_password ? `¡Clave Wi-Fi (${val}) copiada!` : `¡Red Wi-Fi (${val}) copiada!`;
+            copyToClipboard(val, label);
         }
 
         // ═══════════════════ UTILITY FUNCTIONS ═══════════════════
