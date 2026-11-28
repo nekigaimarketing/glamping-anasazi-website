@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Portal de Huéspedes — Glamping Anasazi</title>
     <link rel="icon" type="image/png" href="assets/images/logo.png">
-    
+
     <!-- Google Fonts matching Glamping Anasazi design system -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        rel="stylesheet">
+
     <style>
         :root {
             --bg: #f0ebe3;
@@ -42,8 +45,15 @@
             --font-accent: 'Playfair Display', 'Georgia', serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: var(--font-body);
@@ -53,7 +63,8 @@
             font-weight: 300;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
-            padding-bottom: 90px; /* Space for mobile nav */
+            padding-bottom: 90px;
+            /* Space for mobile nav */
         }
 
         ::selection {
@@ -219,7 +230,9 @@
             scrollbar-width: none;
         }
 
-        .desktop-nav::-webkit-scrollbar { display: none; }
+        .desktop-nav::-webkit-scrollbar {
+            display: none;
+        }
 
         .nav-btn {
             flex: 1;
@@ -305,12 +318,29 @@
         }
 
         @media (max-width: 768px) {
-            .desktop-nav-wrap { display: none; }
-            .mobile-nav { display: flex; }
-            .app-header { padding: 10px 16px; }
-            .header-brand .title { font-size: 1rem; }
-            .header-brand .subtitle { font-size: 0.68rem; }
-            .cabin-badge { display: none !important; }
+            .desktop-nav-wrap {
+                display: none;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .app-header {
+                padding: 10px 16px;
+            }
+
+            .header-brand .title {
+                font-size: 1rem;
+            }
+
+            .header-brand .subtitle {
+                font-size: 0.68rem;
+            }
+
+            .cabin-badge {
+                display: none !important;
+            }
         }
 
         /* ═══════════════════ MAIN CONTAINER ═══════════════════ */
@@ -321,7 +351,10 @@
         }
 
         @media (max-width: 640px) {
-            .app-content { padding: 0 16px; margin: 16px auto; }
+            .app-content {
+                padding: 0 16px;
+                margin: 16px auto;
+            }
         }
 
         .app-tab-pane {
@@ -334,8 +367,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ═══════════════════ HERO WELCOME BANNER ═══════════════════ */
@@ -581,7 +621,9 @@
             scrollbar-width: none;
         }
 
-        .category-filter-bar::-webkit-scrollbar { display: none; }
+        .category-filter-bar::-webkit-scrollbar {
+            display: none;
+        }
 
         .cat-chip {
             padding: 8px 16px;
@@ -1111,8 +1153,13 @@
         }
 
         @keyframes slideInRight {
-            from { transform: translateX(100%); }
-            to { transform: translateX(0); }
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
         }
 
         .cart-drawer-header {
@@ -1296,8 +1343,15 @@
         }
 
         @keyframes zoomIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .login-logo {
@@ -1437,15 +1491,18 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
+
         .spa-chip:hover {
             border-color: var(--accent);
             color: var(--accent);
         }
+
         .spa-chip.active {
             background: var(--accent);
             color: #fff;
             border-color: var(--accent);
         }
+
         .pg-tab-btn {
             flex: 1;
             padding: 8px 12px;
@@ -1458,18 +1515,22 @@
             border-bottom: 2px solid transparent;
             transition: all 0.2s ease;
         }
+
         .pg-tab-btn.active {
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
+
         .pg-panel {
             display: none;
         }
+
         .pg-panel.on {
             display: block;
         }
     </style>
 </head>
+
 <body>
 
     <!-- ═══════════════════ APP HEADER ═══════════════════ -->
@@ -1486,14 +1547,23 @@
         <div class="header-right">
             <div class="cabin-badge" id="headerCabinBadge" style="display:none;">
                 <span class="dot"></span>
-                <span id="headerCabinLabel" style="font-weight:600;">Cabaña 3</span>
+                <span id="headerCabinLabel" style="font-weight:600;">—</span>
             </div>
             <button class="btn-cart-trigger" onclick="toggleCartDrawer()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1" />
+                    <circle cx="20" cy="21" r="1" />
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
                 <span class="cart-badge-count" id="cartBadgeCount">0</span>
             </button>
             <button class="btn-header-action" onclick="showChangeCabinModal()" title="Cambiar Cabaña / Salir">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
                 <span id="lblLogout">Salir</span>
             </button>
         </div>
@@ -1536,12 +1606,12 @@
                     <div class="welcome-hero-content">
                         <div class="welcome-greeting">
                             <div class="eyebrow">Tu Oasis Privado en Samalayuca</div>
-                            <h1 id="welcomeGuestTitle">Bienvenido, Roberto</h1>
+                            <h1 id="welcomeGuestTitle">Bienvenido</h1>
                         </div>
                         <div class="welcome-hero-meta">
-                            <span>🏕️ <strong id="welcomeCabinCategory">Cabaña 3 (Suite con Jacuzzi)</strong></span>
+                            <span>🏕️ <strong id="welcomeCabinCategory">Tu Glamping</strong></span>
                             <span>•</span>
-                            <span>Check-out: Mañana 11:00 AM</span>
+                            <span id="welcomeCheckoutInfo">Check-out: 11:00 AM</span>
                         </div>
                     </div>
                 </div>
@@ -1554,15 +1624,26 @@
                     <div>
                         <div class="pass-card-top">
                             <div class="pass-card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                                    <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                                    <line x1="12" y1="20" x2="12.01" y2="20" />
+                                </svg>
                             </div>
                             <span class="pass-card-label">Wi-Fi de Alta Velocidad</span>
                         </div>
                         <div class="pass-card-value">Anasazi_Guest_5G</div>
-                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Clave: <strong style="letter-spacing:0.05em;">desierto2026</strong></div>
+                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Clave: <strong
+                                style="letter-spacing:0.05em;">desierto2026</strong></div>
                     </div>
                     <button class="btn-copy" onclick="copyToClipboard('desierto2026', '¡Contraseña de Wi-Fi copiada!')">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
                         Copiar Clave Wi-Fi
                     </button>
                 </div>
@@ -1572,15 +1653,24 @@
                     <div>
                         <div class="pass-card-top">
                             <div class="pass-card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg>
                             </div>
                             <span class="pass-card-label">Chapa Digital Cabaña</span>
                         </div>
                         <div class="pass-card-value" id="doorLockCodeDisplay">8392 #</div>
-                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Digita el código seguido de tecla <strong>#</strong></div>
+                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Digita el código
+                            seguido de tecla <strong>#</strong></div>
                     </div>
                     <button class="btn-copy" onclick="copyToClipboard('8392#', '¡Código de chapa copiado!')">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                        </svg>
                         Copiar Código
                     </button>
                 </div>
@@ -1590,14 +1680,27 @@
                     <div>
                         <div class="pass-card-top">
                             <div class="pass-card-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <line x1="12" y1="1" x2="12" y2="3" />
+                                    <line x1="12" y1="21" x2="12" y2="23" />
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                    <line x1="1" y1="12" x2="3" y2="12" />
+                                    <line x1="21" y1="12" x2="23" y2="12" />
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                                </svg>
                             </div>
                             <span class="pass-card-label">Clima en Samalayuca</span>
                         </div>
                         <div class="pass-card-value">24°C Despejado</div>
-                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Atardecer 6:45 PM • Cielo nocturno despejado</div>
+                        <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Atardecer 6:45 PM •
+                            Cielo nocturno despejado</div>
                     </div>
-                    <a href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20estoy%20en%20Caba%C3%B1a%203%20y%20tengo%20una%20consulta" target="_blank" class="btn-copy" style="text-decoration:none;">
+                    <a id="weatherWhatsappBtn" href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20necesito%20asistencia"
+                        target="_blank" class="btn-copy" style="text-decoration:none;">
                         💬 Contactar Recepción
                     </a>
                 </div>
@@ -1608,7 +1711,8 @@
             <p class="section-subheading">Todo lo que necesitas para tu estancia a un solo toque.</p>
             <div class="quick-action-grid">
                 <a href="#" onclick="switchTab('tab-roomservice');return false;" class="action-card-btn">
-                    <div class="action-card-icon" style="background:rgba(184, 92, 56, 0.1);color:var(--accent);">🍕</div>
+                    <div class="action-card-icon" style="background:rgba(184, 92, 56, 0.1);color:var(--accent);">🍕
+                    </div>
                     <div>
                         <div class="action-card-title">Room Service</div>
                         <div class="action-card-desc">Pizzas a la leña, desayunos y vinos directos a tu domo.</div>
@@ -1621,14 +1725,16 @@
                         <div class="action-card-desc">Carga extra de leña de encino y kit de bombones.</div>
                     </div>
                 </a>
-                <a href="#" onclick="requestQuickAmenity('Toallas extras para alberca y jacuzzi');return false;" class="action-card-btn">
+                <a href="#" onclick="requestQuickAmenity('Toallas extras para alberca y jacuzzi');return false;"
+                    class="action-card-btn">
                     <div class="action-card-icon" style="background:rgba(37, 99, 235, 0.1);color:#2563eb;">🧺</div>
                     <div>
                         <div class="action-card-title">Toallas & Spa</div>
                         <div class="action-card-desc">Toallas secas para tu jacuzzi privado.</div>
                     </div>
                 </a>
-                <a href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20estoy%20en%20mi%20caba%C3%B1a%20y%20necesito%20asistencia" target="_blank" class="action-card-btn">
+                <a href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20estoy%20en%20mi%20caba%C3%B1a%20y%20necesito%20asistencia"
+                    target="_blank" class="action-card-btn">
                     <div class="action-card-icon" style="background:rgba(22, 163, 74, 0.1);color:#16a34a;">💬</div>
                     <div>
                         <div class="action-card-title">Chat Recepción</div>
@@ -1640,13 +1746,16 @@
 
         <!-- ═════════ TAB 2: ROOM SERVICE (BLACK OLIVE) ═════════ -->
         <section id="tab-roomservice" class="app-tab-pane">
-            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+            <div
+                style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
                 <div>
                     <h2 class="section-heading">🍕 Menú Black Olive & Room Service</h2>
-                    <p class="section-subheading">Servicio directo a tu domo o villa sin costo adicional. Sáb-Dom continuo, Lun-Vie bajo orden.</p>
+                    <p class="section-subheading">Servicio directo a tu domo o villa sin costo adicional. Sáb-Dom
+                        continuo, Lun-Vie bajo orden.</p>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
-                    <a href="Menu_Black_Olive_Completo_9_Paginas.pdf" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;">
+                    <a href="Menu_Black_Olive_Completo_9_Paginas.pdf" target="_blank" class="btn-copy"
+                        style="width:auto;text-decoration:none;">
                         📄 Ver Menú PDF Completo
                     </a>
                 </div>
@@ -1671,16 +1780,22 @@
             <p class="section-subheading">Solicita amenidades, suministros o asistencia técnica para tu cabaña.</p>
 
             <!-- Active Requests Card with Cancel/Delete Options -->
-            <div class="active-requests-box" id="activeRequestsBox" style="margin-bottom:28px;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow-soft);">
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px;">
+            <div class="active-requests-box" id="activeRequestsBox"
+                style="margin-bottom:28px;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow-soft);">
+                <div
+                    style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--border-soft);padding-bottom:12px;">
                     <div style="display:flex;align-items:center;gap:10px;">
                         <span style="font-size:1.3rem;">📋</span>
                         <div>
-                            <h3 style="font-size:1.05rem;font-weight:700;color:var(--text);margin:0;">Tus Peticiones Activas</h3>
-                            <p style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 0 0;">Seguimiento en vivo y opción para cancelar solicitudes si cambias de parecer.</p>
+                            <h3 style="font-size:1.05rem;font-weight:700;color:var(--text);margin:0;">Tus Peticiones
+                                Activas</h3>
+                            <p style="font-size:0.78rem;color:var(--text-muted);margin:2px 0 0 0;">Seguimiento en vivo y
+                                opción para cancelar solicitudes si cambias de parecer.</p>
                         </div>
                     </div>
-                    <span id="activeRequestsCountBadge" style="font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:100px;background:var(--accent);color:#fff;">0 activas</span>
+                    <span id="activeRequestsCountBadge"
+                        style="font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:100px;background:var(--accent);color:#fff;">0
+                        activas</span>
                 </div>
                 <div id="activeRequestsListContainer">
                     <!-- Populated dynamically by renderActiveRequestsList() -->
@@ -1692,8 +1807,10 @@
                     <div class="request-item-icon">🪵</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Carga de Leña de Encino</div>
-                        <div class="request-item-desc">15 leños secos de encino con iniciador de fuego para tu fogatero.</div>
-                        <button class="btn-request-action" onclick="openPaidRequestModal('Carga de Leña de Encino (15 leños)', 150, '🪵')">
+                        <div class="request-item-desc">15 leños secos de encino con iniciador de fuego para tu fogatero.
+                        </div>
+                        <button class="btn-request-action"
+                            onclick="openPaidRequestModal('Carga de Leña de Encino (15 leños)', 150, '🪵')">
                             Solicitar ($150 MXN)
                         </button>
                     </div>
@@ -1703,8 +1820,10 @@
                     <div class="request-item-icon">🧺</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Toallas Extras Jacuzzi</div>
-                        <div class="request-item-desc">2 toallas corporales grandes y secas para alberca o jacuzzi privado.</div>
-                        <button class="btn-request-action" onclick="submitServiceRequest('2 Toallas corporales extras para jacuzzi', 0, 'free')">
+                        <div class="request-item-desc">2 toallas corporales grandes y secas para alberca o jacuzzi
+                            privado.</div>
+                        <button class="btn-request-action"
+                            onclick="submitServiceRequest('2 Toallas corporales extras para jacuzzi', 0, 'free')">
                             Solicitar (Cortesía)
                         </button>
                     </div>
@@ -1714,8 +1833,10 @@
                     <div class="request-item-icon">🧼</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Kit de Jabones & Shampoo</div>
-                        <div class="request-item-desc">Jabón artesanal orgánico de desierto, shampoo y acondicionador.</div>
-                        <button class="btn-request-action" onclick="submitServiceRequest('Kit de jabones y shampoo orgánico', 0, 'free')">
+                        <div class="request-item-desc">Jabón artesanal orgánico de desierto, shampoo y acondicionador.
+                        </div>
+                        <button class="btn-request-action"
+                            onclick="submitServiceRequest('Kit de jabones y shampoo orgánico', 0, 'free')">
                             Solicitar (Cortesía)
                         </button>
                     </div>
@@ -1725,8 +1846,10 @@
                     <div class="request-item-icon">🧊</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Cubeta con Hielo & Vasos</div>
-                        <div class="request-item-desc">Cubeta con hielo fresco y 2 vasos de cristal para tus bebidas.</div>
-                        <button class="btn-request-action" onclick="submitServiceRequest('Cubeta con hielo y vasos de cristal', 0, 'free')">
+                        <div class="request-item-desc">Cubeta con hielo fresco y 2 vasos de cristal para tus bebidas.
+                        </div>
+                        <button class="btn-request-action"
+                            onclick="submitServiceRequest('Cubeta con hielo y vasos de cristal', 0, 'free')">
                             Solicitar (Cortesía)
                         </button>
                     </div>
@@ -1736,8 +1859,10 @@
                     <div class="request-item-icon">🔧</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Soporte Técnico / Jacuzzi</div>
-                        <div class="request-item-desc">Asistencia con el encendido del hidromasaje, agua caliente o Wi-Fi.</div>
-                        <button class="btn-request-action" style="color:var(--accent);font-weight:700;" onclick="submitServiceRequest('Revisión técnica de calentador o jacuzzi', 0, 'free')">
+                        <div class="request-item-desc">Asistencia con el encendido del hidromasaje, agua caliente o
+                            Wi-Fi.</div>
+                        <button class="btn-request-action" style="color:var(--accent);font-weight:700;"
+                            onclick="submitServiceRequest('Revisión técnica de calentador o jacuzzi', 0, 'free')">
                             Pedir Asistencia Inmediata
                         </button>
                     </div>
@@ -1747,8 +1872,10 @@
                     <div class="request-item-icon">⏰</div>
                     <div class="request-item-info">
                         <div class="request-item-title">Solicitud de Late Check-out</div>
-                        <div class="request-item-desc">Extiende tu salida hasta las 2:00 PM (sujeto a disponibilidad).</div>
-                        <button class="btn-request-action" onclick="submitServiceRequest('Consulta de Late Check-Out (Extensión de estancia)', 0, 'free')">
+                        <div class="request-item-desc">Extiende tu salida hasta las 2:00 PM (sujeto a disponibilidad).
+                        </div>
+                        <button class="btn-request-action"
+                            onclick="submitServiceRequest('Consulta de Late Check-Out (Extensión de estancia)', 0, 'free')">
                             Consultar Disponibilidad
                         </button>
                     </div>
@@ -1757,12 +1884,16 @@
 
             <!-- Custom Request Form -->
             <div class="custom-request-box">
-                <div style="font-weight:600;font-size:0.95rem;color:var(--text);display:flex;align-items:center;gap:8px;">
+                <div
+                    style="font-weight:600;font-size:0.95rem;color:var(--text);display:flex;align-items:center;gap:8px;">
                     <span>✍️</span> ¿Necesitas algo especial en tu cabaña?
                 </div>
-                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Escribe cualquier indicación o petición para el equipo de atención.</p>
-                <textarea id="customRequestNote" placeholder="Ejemplo: Platos extras para la terraza, almohada adicional o fósforos..."></textarea>
-                <button class="btn-checkout-confirm" style="width:auto;padding:10px 24px;" onclick="submitCustomGuestNote()">
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Escribe cualquier indicación o
+                    petición para el equipo de atención.</p>
+                <textarea id="customRequestNote"
+                    placeholder="Ejemplo: Platos extras para la terraza, almohada adicional o fósforos..."></textarea>
+                <button class="btn-checkout-confirm" style="width:auto;padding:10px 24px;"
+                    onclick="submitCustomGuestNote()">
                     Enviar Petición a Recepción
                 </button>
             </div>
@@ -1781,8 +1912,11 @@
                     <div class="spa-body">
                         <div>
                             <div class="spa-title">Temazcal Ancestral</div>
-                            <div class="spa-price">$800 MXN <small style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ sesión</small></div>
-                            <div class="spa-desc">Ritual guiado de purificación tradicional con vapor de hierbas medicinales, cantos y relajación bajo el cielo de Samalayuca.</div>
+                            <div class="spa-price">$800 MXN <small
+                                    style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ sesión</small>
+                            </div>
+                            <div class="spa-desc">Ritual guiado de purificación tradicional con vapor de hierbas
+                                medicinales, cantos y relajación bajo el cielo de Samalayuca.</div>
                         </div>
                         <button class="btn-checkout-confirm" onclick="openSpaBookingModal('Temazcal Ancestral', 800)">
                             Reservar Sesión
@@ -1798,10 +1932,14 @@
                     <div class="spa-body">
                         <div>
                             <div class="spa-title">Masaje Relajante en Terraza</div>
-                            <div class="spa-price">$1,000 MXN <small style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ 60 min</small></div>
-                            <div class="spa-desc">Masaje holístico descontracturante con aceites esenciales de lavanda y copal, directamente en tu terraza privada con vista al desierto.</div>
+                            <div class="spa-price">$1,000 MXN <small
+                                    style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ 60 min</small>
+                            </div>
+                            <div class="spa-desc">Masaje holístico descontracturante con aceites esenciales de lavanda y
+                                copal, directamente en tu terraza privada con vista al desierto.</div>
                         </div>
-                        <button class="btn-checkout-confirm" onclick="openSpaBookingModal('Masaje Relajante en Terraza (60 min)', 1000)">
+                        <button class="btn-checkout-confirm"
+                            onclick="openSpaBookingModal('Masaje Relajante en Terraza (60 min)', 1000)">
                             Reservar Masaje
                         </button>
                     </div>
@@ -1815,10 +1953,14 @@
                     <div class="spa-body">
                         <div>
                             <div class="spa-title">Facial Hidratante de Desierto</div>
-                            <div class="spa-price">$800 MXN <small style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ sesión</small></div>
-                            <div class="spa-desc">Tratamiento facial nutritivo con alta frecuencia y mascarilla calmante para revitalizar la piel expuesta al sol del desierto.</div>
+                            <div class="spa-price">$800 MXN <small
+                                    style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ sesión</small>
+                            </div>
+                            <div class="spa-desc">Tratamiento facial nutritivo con alta frecuencia y mascarilla calmante
+                                para revitalizar la piel expuesta al sol del desierto.</div>
                         </div>
-                        <button class="btn-checkout-confirm" onclick="openSpaBookingModal('Facial Hidratante de Desierto con Alta Frecuencia', 800)">
+                        <button class="btn-checkout-confirm"
+                            onclick="openSpaBookingModal('Facial Hidratante de Desierto con Alta Frecuencia', 800)">
                             Reservar Facial
                         </button>
                     </div>
@@ -1832,10 +1974,14 @@
                     <div class="spa-body">
                         <div>
                             <div class="spa-title">Servicio Completo de Fogatero</div>
-                            <div class="spa-price">$500 MXN <small style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ velada</small></div>
-                            <div class="spa-desc">Encendido profesional de tu fogatero privado con leña de mezquite y encino, manteniendo fuego vivo durante 3 a 4 horas.</div>
+                            <div class="spa-price">$500 MXN <small
+                                    style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">/ velada</small>
+                            </div>
+                            <div class="spa-desc">Encendido profesional de tu fogatero privado con leña de mezquite y
+                                encino, manteniendo fuego vivo durante 3 a 4 horas.</div>
                         </div>
-                        <button class="btn-checkout-confirm" onclick="openSpaBookingModal('Servicio Completo de Fogatero Privado (3-4 hrs)', 500)">
+                        <button class="btn-checkout-confirm"
+                            onclick="openSpaBookingModal('Servicio Completo de Fogatero Privado (3-4 hrs)', 500)">
                             Solicitar Fogatero
                         </button>
                     </div>
@@ -1846,7 +1992,8 @@
         <!-- ═════════ TAB 5: GUÍA DE ESTANCIA & VIDEO ═════════ -->
         <section id="tab-guide" class="app-tab-pane">
             <h2 class="section-heading">🗺️ Guía de Estancia & Recomendaciones</h2>
-            <p class="section-subheading">Información esencial para disfrutar plenamente tu experiencia en Glamping Anasazi.</p>
+            <p class="section-subheading">Información esencial para disfrutar plenamente tu experiencia en Glamping
+                Anasazi.</p>
 
             <div class="guide-video-card">
                 <div class="video-container">
@@ -1857,13 +2004,17 @@
                     </video>
                 </div>
                 <div class="guide-details">
-                    <h3 style="font-family:var(--font-accent);font-size:1.3rem;font-weight:600;margin-bottom:6px;">🎥 Video Oficial: Cómo Llegar y Accesos</h3>
-                    <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:14px;">Indicaciones visuales paso a paso para acceder al complejo desde la carretera Panamericana hacia Samalayuca.</p>
+                    <h3 style="font-family:var(--font-accent);font-size:1.3rem;font-weight:600;margin-bottom:6px;">🎥
+                        Video Oficial: Cómo Llegar y Accesos</h3>
+                    <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:14px;">Indicaciones visuales paso a
+                        paso para acceder al complejo desde la carretera Panamericana hacia Samalayuca.</p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <a href="https://maps.google.com/?q=Samalayuca+Chihuahua+Glamping+Anasazi" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;">
+                        <a href="https://maps.google.com/?q=Samalayuca+Chihuahua+Glamping+Anasazi" target="_blank"
+                            class="btn-copy" style="width:auto;text-decoration:none;">
                             📍 Abrir en Google Maps
                         </a>
-                        <a href="https://waze.com/ul?q=Glamping+Anasazi+Samalayuca" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;">
+                        <a href="https://waze.com/ul?q=Glamping+Anasazi+Samalayuca" target="_blank" class="btn-copy"
+                            style="width:auto;text-decoration:none;">
                             🧭 Abrir en Waze
                         </a>
                     </div>
@@ -1878,7 +2029,10 @@
                         <span>▼</span>
                     </div>
                     <div class="guide-content">
-                        El jacuzzi cuenta con sistema de hidromasaje y calentador automático programado a 38°C. Mantén colocado el cobertor térmico mientras no lo utilices para conservar la temperatura del agua ante la brisa nocturna del desierto. Los hidrojets se activan con el botón de presión neumática ubicado en la esquina superior derecha.
+                        El jacuzzi cuenta con sistema de hidromasaje y calentador automático programado a 38°C. Mantén
+                        colocado el cobertor térmico mientras no lo utilices para conservar la temperatura del agua ante
+                        la brisa nocturna del desierto. Los hidrojets se activan con el botón de presión neumática
+                        ubicado en la esquina superior derecha.
                     </div>
                 </div>
 
@@ -1888,7 +2042,10 @@
                         <span>▼</span>
                     </div>
                     <div class="guide-content">
-                        Los fogateros funcionan con leña seca de encino o mezquite. Por seguridad ambiental y de los domos de lona arquitectónica, no utilices acelerantes químicos (gasolina o solventes). Utiliza siempre los iniciadores naturales provistos y nunca dejes el fuego encendido sin supervisión si te vas a dormir.
+                        Los fogateros funcionan con leña seca de encino o mezquite. Por seguridad ambiental y de los
+                        domos de lona arquitectónica, no utilices acelerantes químicos (gasolina o solventes). Utiliza
+                        siempre los iniciadores naturales provistos y nunca dejes el fuego encendido sin supervisión si
+                        te vas a dormir.
                     </div>
                 </div>
 
@@ -1898,7 +2055,9 @@
                         <span>▼</span>
                     </div>
                     <div class="guide-content">
-                        Samalayuca posee uno de los cielos más limpios de México para la observación de la Vía Láctea. A partir de las 10:00 PM recomendamos apagar las luces exteriores de tu domo durante 15 minutos para que tus ojos se adapten y disfrutes de una vista astronómica inigualable.
+                        Samalayuca posee uno de los cielos más limpios de México para la observación de la Vía Láctea. A
+                        partir de las 10:00 PM recomendamos apagar las luces exteriores de tu domo durante 15 minutos
+                        para que tus ojos se adapten y disfrutes de una vista astronómica inigualable.
                     </div>
                 </div>
 
@@ -1908,26 +2067,35 @@
                         <span>▼</span>
                     </div>
                     <div class="guide-content">
-                        El encanto del desierto reside en su paz absoluta. Solicitamos mantener volumen moderado de música en terrazas y respetar el horario de silencio a partir de la medianoche (12:00 AM) para que todos los huéspedes disfruten del descanso reparador.
+                        El encanto del desierto reside en su paz absoluta. Solicitamos mantener volumen moderado de
+                        música en terrazas y respetar el horario de silencio a partir de la medianoche (12:00 AM) para
+                        que todos los huéspedes disfruten del descanso reparador.
                     </div>
                 </div>
             </div>
 
             <!-- Reglamentos Oficiales Descargables -->
-            <div style="margin-top:24px;background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:22px;">
-                <h4 style="font-family:var(--font-accent);font-size:1.15rem;margin-bottom:6px;color:var(--text);">📜 Reglamentos y Normas de la Estancia</h4>
-                <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:16px;">Para garantizar la armonía, paz y seguridad de todos los visitantes en el santuario, consulta los reglamentos oficiales:</p>
+            <div
+                style="margin-top:24px;background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:22px;">
+                <h4 style="font-family:var(--font-accent);font-size:1.15rem;margin-bottom:6px;color:var(--text);">📜
+                    Reglamentos y Normas de la Estancia</h4>
+                <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:16px;">Para garantizar la armonía, paz
+                    y seguridad de todos los visitantes en el santuario, consulta los reglamentos oficiales:</p>
                 <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                    <a href="reglamento-cabanas.html" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                    <a href="reglamento-cabanas.html" target="_blank" class="btn-copy"
+                        style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
                         <span>🏡</span> Ver Reglamento de Cabañas
                     </a>
-                    <a href="reglamento-alberca.html" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                    <a href="reglamento-alberca.html" target="_blank" class="btn-copy"
+                        style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
                         <span>🏊‍♂️</span> Ver Reglamento de Alberca
                     </a>
-                    <a href="assets/reglamento_cabanas.pdf" download class="btn-copy" style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                    <a href="assets/reglamento_cabanas.pdf" download class="btn-copy"
+                        style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
                         <span>📄</span> PDF Cabañas
                     </a>
-                    <a href="assets/reglamento_alberca.pdf" download class="btn-copy" style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                    <a href="assets/reglamento_alberca.pdf" download class="btn-copy"
+                        style="width:auto;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
                         <span>📄</span> PDF Alberca
                     </a>
                 </div>
@@ -1937,16 +2105,17 @@
         <!-- ═════════ TAB 6: MI CUENTA / FOLIO ═════════ -->
         <section id="tab-folio" class="app-tab-pane">
             <h2 class="section-heading">💳 Estado de Cuenta & Folio en Vivo</h2>
-            <p class="section-subheading">Consulta tus cargos de habitación, consumos de restaurante y pagos realizados.</p>
+            <p class="section-subheading">Consulta tus cargos de habitación, consumos de restaurante y pagos realizados.
+            </p>
 
             <div class="folio-summary-card">
                 <div class="folio-stat-item">
                     <span class="folio-stat-label">Huésped Titular</span>
-                    <span class="folio-stat-val" id="folioGuestName">Roberto Gómez</span>
+                    <span class="folio-stat-val" id="folioGuestName">—</span>
                 </div>
                 <div class="folio-stat-item">
                     <span class="folio-stat-label">Cabaña Asignada</span>
-                    <span class="folio-stat-val" id="folioCabinName">Cabaña 3 (Suite)</span>
+                    <span class="folio-stat-val" id="folioCabinName">—</span>
                 </div>
                 <div class="folio-stat-item">
                     <span class="folio-stat-label">Consumos Totales</span>
@@ -1977,10 +2146,12 @@
             </div>
 
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-                <button class="btn-checkout-confirm" style="width:auto;padding:12px 24px;" onclick="simulateCardPayment()">
+                <button class="btn-checkout-confirm" style="width:auto;padding:12px 24px;"
+                    onclick="simulateCardPayment()">
                     💳 Pre-pagar Saldo con Tarjeta
                 </button>
-                <a href="https://wa.me/526562973553?text=Hola%20Recepcion%2C%20quisiera%20revisar%20mi%20estado%20de%20cuenta%20de%20Caba%C3%B1a%203" target="_blank" class="btn-copy" style="width:auto;text-decoration:none;padding:12px 20px;">
+                <a href="https://wa.me/526562973553?text=Hola%20Recepcion%2C%20quisiera%20revisar%20mi%20estado%20de%20cuenta%20de%20Caba%C3%B1a%203"
+                    target="_blank" class="btn-copy" style="width:auto;text-decoration:none;padding:12px 20px;">
                     💬 Aclaraciones con Recepción
                 </a>
             </div>
@@ -1991,27 +2162,46 @@
     <!-- ═══════════════════ MOBILE BOTTOM NAVIGATION ═══════════════════ -->
     <nav class="mobile-nav">
         <button class="mobile-nav-btn active" onclick="switchTab('tab-cabin', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
             <span>Cabaña</span>
         </button>
         <button class="mobile-nav-btn" onclick="switchTab('tab-roomservice', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                <path d="M2 12h20" />
+            </svg>
             <span>Menú</span>
         </button>
         <button class="mobile-nav-btn" onclick="switchTab('tab-requests', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
             <span>Peticiones</span>
         </button>
         <button class="mobile-nav-btn" onclick="switchTab('tab-spa', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
             <span>Spa</span>
         </button>
         <button class="mobile-nav-btn" onclick="switchTab('tab-guide', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                <line x1="8" y1="2" x2="8" y2="18" />
+                <line x1="16" y1="6" x2="16" y2="22" />
+            </svg>
             <span>Guía</span>
         </button>
         <button class="mobile-nav-btn" onclick="switchTab('tab-folio', this)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+            </svg>
             <span>Folio</span>
         </button>
     </nav>
@@ -2025,7 +2215,7 @@
                 </div>
                 <button class="btn-close-drawer" onclick="toggleCartDrawer()">&times;</button>
             </div>
-            
+
             <div class="cart-items-list" id="cartItemsList">
                 <!-- Injected by JavaScript -->
             </div>
@@ -2038,7 +2228,8 @@
 
                 <div class="form-group" style="margin-bottom:12px;">
                     <label class="form-label">Instrucciones de Entrega:</label>
-                    <input type="text" id="cartDeliveryNote" class="form-control" placeholder="Ej. Entregar en la terraza a las 8:30 PM">
+                    <input type="text" id="cartDeliveryNote" class="form-control"
+                        placeholder="Ej. Entregar en la terraza a las 8:30 PM">
                 </div>
 
                 <div class="payment-toggle-group">
@@ -2059,38 +2250,51 @@
 
                 <button class="btn-checkout-confirm" onclick="confirmOrderCheckout()">
                     <span>Confirmar Orden a Cabaña</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ═══════════════════ SPA BOOKING LUXURY MODAL ═══════════════════ -->
-    <div class="guest-login-overlay" id="spaBookingModal" style="display:none;" onclick="if(event.target===this) closeSpaBookingModal()">
+    <div class="guest-login-overlay" id="spaBookingModal" style="display:none;"
+        onclick="if(event.target===this) closeSpaBookingModal()">
         <div class="login-card" style="max-width:480px;text-align:left;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <div style="width:40px;height:40px;border-radius:12px;background:rgba(184,92,56,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">💆</div>
+                    <div
+                        style="width:40px;height:40px;border-radius:12px;background:rgba(184,92,56,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                        💆</div>
                     <div>
-                        <h3 id="spaModalTitle" style="font-family:var(--font-accent);font-size:1.25rem;color:var(--text);margin:0;">Masaje Relajante en Terraza</h3>
-                        <span id="spaModalBasePrice" style="font-size:0.85rem;color:var(--accent);font-weight:700;">$1,000 MXN / persona</span>
+                        <h3 id="spaModalTitle"
+                            style="font-family:var(--font-accent);font-size:1.25rem;color:var(--text);margin:0;">Masaje
+                            Relajante en Terraza</h3>
+                        <span id="spaModalBasePrice"
+                            style="font-size:0.85rem;color:var(--accent);font-weight:700;">$1,000 MXN / persona</span>
                     </div>
                 </div>
-                <button type="button" onclick="closeSpaBookingModal()" style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
+                <button type="button" onclick="closeSpaBookingModal()"
+                    style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
             </div>
 
             <!-- Person Counter -->
             <div class="form-group" style="margin-bottom:16px;">
                 <label class="form-label">Número de Personas:</label>
-                <div style="display:flex;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:8px 16px;">
+                <div
+                    style="display:flex;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:8px 16px;">
                     <div>
                         <div style="font-weight:600;font-size:0.9rem;" id="spaPersonLabel">1 Huésped</div>
                         <div style="font-size:0.75rem;color:var(--text-muted);">Sesión simultánea o consecutiva</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <button type="button" onclick="adjustSpaPeople(-1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">-</button>
-                        <span id="spaPeopleCount" style="font-weight:700;font-size:1rem;min-width:20px;text-align:center;">1</span>
-                        <button type="button" onclick="adjustSpaPeople(1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+                        <button type="button" onclick="adjustSpaPeople(-1)"
+                            style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">-</button>
+                        <span id="spaPeopleCount"
+                            style="font-weight:700;font-size:1rem;min-width:20px;text-align:center;">1</span>
+                        <button type="button" onclick="adjustSpaPeople(1)"
+                            style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
                     </div>
                 </div>
             </div>
@@ -2099,14 +2303,20 @@
             <div class="form-group" style="margin-bottom:16px;">
                 <label class="form-label">Horario Preferido:</label>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;" id="spaTimeChips">
-                    <button type="button" class="spa-chip active" onclick="selectSpaTime(this, 'Hoy 4:00 PM')">Hoy 4:00 PM</button>
-                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Hoy 6:00 PM')">Hoy 6:00 PM</button>
-                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Hoy 8:00 PM')">Hoy 8:00 PM</button>
-                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Mañana 10:00 AM')">Mañana 10:00 AM</button>
-                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Mañana 12:00 PM')">Mañana 12:00 PM</button>
+                    <button type="button" class="spa-chip active" onclick="selectSpaTime(this, 'Hoy 4:00 PM')">Hoy 4:00
+                        PM</button>
+                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Hoy 6:00 PM')">Hoy 6:00
+                        PM</button>
+                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Hoy 8:00 PM')">Hoy 8:00
+                        PM</button>
+                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Mañana 10:00 AM')">Mañana 10:00
+                        AM</button>
+                    <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'Mañana 12:00 PM')">Mañana 12:00
+                        PM</button>
                     <button type="button" class="spa-chip" onclick="selectSpaTime(this, 'custom')">Otro Horario</button>
                 </div>
-                <input type="text" id="spaCustomTimeInput" class="form-control" placeholder="Especifica fecha, hora u observaciones..." style="display:none;margin-top:6px;">
+                <input type="text" id="spaCustomTimeInput" class="form-control"
+                    placeholder="Especifica fecha, hora u observaciones..." style="display:none;margin-top:6px;">
             </div>
 
             <!-- Payment Method -->
@@ -2129,18 +2339,24 @@
             </div>
 
             <!-- Total Preview -->
-            <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(184,92,56,0.06);border:1px solid rgba(184,92,56,0.2);border-radius:12px;padding:12px 16px;margin-bottom:18px;">
+            <div
+                style="display:flex;align-items:center;justify-content:space-between;background:rgba(184,92,56,0.06);border:1px solid rgba(184,92,56,0.2);border-radius:12px;padding:12px 16px;margin-bottom:18px;">
                 <span style="font-weight:600;font-size:0.9rem;color:var(--text);">Total a Liquidar:</span>
-                <span id="spaTotalDisplay" style="font-family:var(--font-accent);font-size:1.3rem;font-weight:700;color:var(--accent);">$1,000 MXN</span>
+                <span id="spaTotalDisplay"
+                    style="font-family:var(--font-accent);font-size:1.3rem;font-weight:700;color:var(--accent);">$1,000
+                    MXN</span>
             </div>
 
             <!-- Action Buttons -->
             <div style="display:flex;flex-direction:column;gap:10px;">
                 <button type="button" class="btn-checkout-confirm" onclick="processSpaBooking('immediate')">
                     <span>✨ Confirmar Reserva Inmediata</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
-                <button type="button" class="btn-header-action" onclick="processSpaBooking('cart')" style="width:100%;justify-content:center;padding:12px;border-radius:12px;font-weight:600;font-size:0.88rem;color:var(--accent);border-color:var(--accent);">
+                <button type="button" class="btn-header-action" onclick="processSpaBooking('cart')"
+                    style="width:100%;justify-content:center;padding:12px;border-radius:12px;font-weight:600;font-size:0.88rem;color:var(--accent);border-color:var(--accent);">
                     <span>🛒 Agregar al Carrito & Seguir Comprando</span>
                 </button>
             </div>
@@ -2148,31 +2364,44 @@
     </div>
 
     <!-- ═══════════════════ PAID CABIN REQUEST MODAL (LEÑA & AMENIDADES) ═══════════════════ -->
-    <div class="guest-login-overlay" id="paidRequestModal" style="display:none;" onclick="if(event.target===this) closePaidRequestModal()">
+    <div class="guest-login-overlay" id="paidRequestModal" style="display:none;"
+        onclick="if(event.target===this) closePaidRequestModal()">
         <div class="login-card" style="max-width:480px;text-align:left;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
                 <div style="display:flex;align-items:center;gap:10px;">
-                    <div id="paidReqIcon" style="width:40px;height:40px;border-radius:12px;background:rgba(184,92,56,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🪵</div>
+                    <div id="paidReqIcon"
+                        style="width:40px;height:40px;border-radius:12px;background:rgba(184,92,56,0.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">
+                        🪵</div>
                     <div>
-                        <h3 id="paidReqModalTitle" style="font-family:var(--font-accent);font-size:1.25rem;color:var(--text);margin:0;">Carga de Leña de Encino</h3>
-                        <span id="paidReqModalBasePrice" style="font-size:0.85rem;color:var(--accent);font-weight:700;">$150 MXN / carga</span>
+                        <h3 id="paidReqModalTitle"
+                            style="font-family:var(--font-accent);font-size:1.25rem;color:var(--text);margin:0;">Carga
+                            de Leña de Encino</h3>
+                        <span id="paidReqModalBasePrice"
+                            style="font-size:0.85rem;color:var(--accent);font-weight:700;">$150 MXN / carga</span>
                     </div>
                 </div>
-                <button type="button" onclick="closePaidRequestModal()" style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
+                <button type="button" onclick="closePaidRequestModal()"
+                    style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
             </div>
 
             <!-- Quantity Stepper -->
             <div class="form-group" style="margin-bottom:16px;">
                 <label class="form-label">Cantidad a Solicitar:</label>
-                <div style="display:flex;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:8px 16px;">
+                <div
+                    style="display:flex;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:8px 16px;">
                     <div>
-                        <div style="font-weight:600;font-size:0.9rem;" id="paidReqQtyLabel">1 Carga (15 leños secos)</div>
-                        <div style="font-size:0.75rem;color:var(--text-muted);">Incluye iniciador de fuego para tu fogatero</div>
+                        <div style="font-weight:600;font-size:0.9rem;" id="paidReqQtyLabel">1 Carga (15 leños secos)
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">Incluye iniciador de fuego para tu
+                            fogatero</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <button type="button" onclick="adjustPaidReqQty(-1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">-</button>
-                        <span id="paidReqQtyCount" style="font-weight:700;font-size:1rem;min-width:20px;text-align:center;">1</span>
-                        <button type="button" onclick="adjustPaidReqQty(1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+                        <button type="button" onclick="adjustPaidReqQty(-1)"
+                            style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">-</button>
+                        <span id="paidReqQtyCount"
+                            style="font-weight:700;font-size:1rem;min-width:20px;text-align:center;">1</span>
+                        <button type="button" onclick="adjustPaidReqQty(1)"
+                            style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:#fff;font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
                     </div>
                 </div>
             </div>
@@ -2180,7 +2409,8 @@
             <!-- Notes / Indicaciones especiales -->
             <div class="form-group" style="margin-bottom:16px;">
                 <label class="form-label">Indicaciones especiales (Opcional):</label>
-                <input type="text" id="paidReqNoteInput" class="form-control" placeholder="Ej: Dejar cerca de fogatero o llevar cerillos extras...">
+                <input type="text" id="paidReqNoteInput" class="form-control"
+                    placeholder="Ej: Dejar cerca de fogatero o llevar cerillos extras...">
             </div>
 
             <!-- Forma de Pago -->
@@ -2203,18 +2433,24 @@
             </div>
 
             <!-- Total Preview -->
-            <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(184,92,56,0.06);border:1px solid rgba(184,92,56,0.2);border-radius:12px;padding:12px 16px;margin-bottom:18px;">
+            <div
+                style="display:flex;align-items:center;justify-content:space-between;background:rgba(184,92,56,0.06);border:1px solid rgba(184,92,56,0.2);border-radius:12px;padding:12px 16px;margin-bottom:18px;">
                 <span style="font-weight:600;font-size:0.9rem;color:var(--text);">Total a Liquidar:</span>
-                <span id="paidReqTotalDisplay" style="font-family:var(--font-accent);font-size:1.3rem;font-weight:700;color:var(--accent);">$150 MXN</span>
+                <span id="paidReqTotalDisplay"
+                    style="font-family:var(--font-accent);font-size:1.3rem;font-weight:700;color:var(--accent);">$150
+                    MXN</span>
             </div>
 
             <!-- Actions -->
             <div style="display:flex;flex-direction:column;gap:10px;">
                 <button type="button" class="btn-checkout-confirm" onclick="processPaidRequest('immediate')">
                     <span>🪵 Confirmar y Solicitar a Cabaña</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
-                <button type="button" class="btn-header-action" onclick="processPaidRequest('cart')" style="width:100%;justify-content:center;padding:12px;border-radius:12px;font-weight:600;font-size:0.88rem;color:var(--accent);border-color:var(--accent);">
+                <button type="button" class="btn-header-action" onclick="processPaidRequest('cart')"
+                    style="width:100%;justify-content:center;padding:12px;border-radius:12px;font-weight:600;font-size:0.88rem;color:var(--accent);border-color:var(--accent);">
                     <span>🛒 Agregar al Carrito & Seguir Comprando</span>
                 </button>
             </div>
@@ -2222,42 +2458,57 @@
     </div>
 
     <!-- ═══════════════════ PAYMENT GATEWAY MODAL ═══════════════════ -->
-    <div class="guest-login-overlay" id="paymentGatewayModal" style="display:none;" onclick="if(event.target===this) closePaymentGatewayModal()">
+    <div class="guest-login-overlay" id="paymentGatewayModal" style="display:none;"
+        onclick="if(event.target===this) closePaymentGatewayModal()">
         <div class="login-card" style="max-width:500px;text-align:left;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
                 <div>
-                    <h3 style="font-family:var(--font-accent);font-size:1.3rem;color:var(--text);margin:0;">Pasarela de Pago Anasazi</h3>
+                    <h3 style="font-family:var(--font-accent);font-size:1.3rem;color:var(--text);margin:0;">Pasarela de
+                        Pago Anasazi</h3>
                     <span id="pgConceptLabel" style="font-size:0.82rem;color:var(--text-soft);">Reserva de Spa</span>
                 </div>
-                <button type="button" onclick="closePaymentGatewayModal()" style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
+                <button type="button" onclick="closePaymentGatewayModal()"
+                    style="background:none;border:none;font-size:1.5rem;color:var(--text-muted);cursor:pointer;padding:4px;">&times;</button>
             </div>
 
-            <div style="background:var(--cream);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+            <div
+                style="background:var(--cream);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:0.85rem;font-weight:600;color:var(--text-soft);">Monto Total a Pagar:</span>
-                <span id="pgAmountDisplay" style="font-family:var(--font-accent);font-size:1.4rem;font-weight:700;color:var(--accent);">$1,000 MXN</span>
+                <span id="pgAmountDisplay"
+                    style="font-family:var(--font-accent);font-size:1.4rem;font-weight:700;color:var(--accent);">$1,000
+                    MXN</span>
             </div>
 
             <!-- Payment Method Tabs -->
             <div style="display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);">
-                <button type="button" id="pgTabBtnSpei" class="pg-tab-btn active" onclick="switchPgTab('spei')">🏦 SPEI / Transf.</button>
-                <button type="button" id="pgTabBtnCard" class="pg-tab-btn" onclick="switchPgTab('card')">💳 Tarjeta</button>
-                <button type="button" id="pgTabBtnPaypal" class="pg-tab-btn" onclick="switchPgTab('paypal')">🅿️ PayPal</button>
+                <button type="button" id="pgTabBtnSpei" class="pg-tab-btn active" onclick="switchPgTab('spei')">🏦 SPEI
+                    / Transf.</button>
+                <button type="button" id="pgTabBtnCard" class="pg-tab-btn" onclick="switchPgTab('card')">💳
+                    Tarjeta</button>
+                <button type="button" id="pgTabBtnPaypal" class="pg-tab-btn" onclick="switchPgTab('paypal')">🅿️
+                    PayPal</button>
             </div>
 
             <!-- SPEI Panel -->
             <div id="pgPanelSpei" class="pg-panel on">
-                <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:0.85rem;line-height:1.6;margin-bottom:14px;">
+                <div
+                    style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:0.85rem;line-height:1.6;margin-bottom:14px;">
                     <div><strong>Banco:</strong> <span id="speiBankName">BBVA Bancomer</span></div>
                     <div><strong>Beneficiario:</strong> <span id="speiBankHolder">Grupo Befued S.A. de C.V.</span></div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;background:var(--cream);padding:6px 10px;border-radius:8px;">
+                    <div
+                        style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;background:var(--cream);padding:6px 10px;border-radius:8px;">
                         <span><strong>CLABE:</strong> <span id="clabeNum">012180015948372619</span></span>
-                        <button type="button" onclick="copyClabe()" style="background:none;border:none;color:var(--accent);font-weight:700;font-size:0.75rem;cursor:pointer;">COPIAR</button>
+                        <button type="button" onclick="copyClabe()"
+                            style="background:none;border:none;color:var(--accent);font-weight:700;font-size:0.75rem;cursor:pointer;">COPIAR</button>
                     </div>
-                    <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);">Referencia: <strong id="speiRefCode">CABAÑA-3</strong></div>
+                    <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);">Referencia: <strong
+                            id="speiRefCode">CABAÑA-3</strong></div>
                 </div>
                 <button type="button" class="btn-checkout-confirm" onclick="finishPaymentGateway('spei')">
                     <span>Confirmar Transferencia Realizada</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
             </div>
 
@@ -2278,26 +2529,34 @@
                             <input type="text" class="form-control" placeholder="•••" maxlength="4">
                         </div>
                     </div>
-                    <div style="font-size:0.72rem;color:var(--text-muted);margin-top:8px;display:flex;align-items:center;gap:4px;">
+                    <div
+                        style="font-size:0.72rem;color:var(--text-muted);margin-top:8px;display:flex;align-items:center;gap:4px;">
                         <span>🔒</span> Cifrado TLS 256-bit · Procesamiento directo con pasarela bancaria
                     </div>
                 </div>
                 <button type="button" class="btn-checkout-confirm" onclick="finishPaymentGateway('card')">
                     <span>Pagar con Tarjeta Ahora</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
             </div>
 
             <!-- PayPal Panel -->
             <div id="pgPanelPaypal" class="pg-panel" style="display:none;">
-                <div style="text-align:center;padding:16px;background:var(--cream);border-radius:12px;margin-bottom:14px;">
+                <div
+                    style="text-align:center;padding:16px;background:var(--cream);border-radius:12px;margin-bottom:14px;">
                     <div style="font-size:2rem;margin-bottom:8px;">🅿️</div>
                     <div style="font-weight:600;font-size:0.95rem;color:var(--text);">Pago con PayPal</div>
-                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Paga seguro con tu cuenta de PayPal o tarjeta vinculada.</p>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Paga seguro con tu cuenta de
+                        PayPal o tarjeta vinculada.</p>
                 </div>
-                <button type="button" class="btn-checkout-confirm" style="background:#0070ba;" onclick="finishPaymentGateway('paypal')">
+                <button type="button" class="btn-checkout-confirm" style="background:#0070ba;"
+                    onclick="finishPaymentGateway('paypal')">
                     <span>Continuar a PayPal</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -2312,15 +2571,16 @@
 
             <form onsubmit="handleGuestLoginSubmit(event)">
                 <div class="form-group">
-                    <label class="form-label">Selecciona tu Cabaña / Domo:</label>
-                    <select id="loginCabinSelect" class="form-control" required>
+                    <label class="form-label">Selecciona tu Cabaña / Domo (o detección automática):</label>
+                    <select id="loginCabinSelect" class="form-control">
+                        <option value="" selected>Detectar automáticamente con mi teléfono / nombre</option>
                         <option value="G-01" data-cat="Suite">Glamping Anasazi 1 (Suite)</option>
                         <option value="G-02" data-cat="Suite">Glamping Anasazi 2 (Suite)</option>
-                        <option value="G-03" data-cat="Suite" selected>Glamping Anasazi 3 (Suite con Jacuzzi) ★</option>
+                        <option value="G-03" data-cat="Suite">Glamping Anasazi 3 (Suite con Jacuzzi)</option>
                         <option value="G-04" data-cat="Suite">Glamping Anasazi 4 (Suite)</option>
                         <option value="G-05" data-cat="Suite">Glamping Anasazi 5 (Suite)</option>
                         <option value="G-06" data-cat="Suite">Glamping Anasazi 6 (Suite)</option>
-                        <option value="G-07" data-cat="Rooftop">Glamping Anasazi 7 (Suite Rooftop) ★</option>
+                        <option value="G-07" data-cat="Rooftop">Glamping Anasazi 7 (Suite Rooftop)</option>
                         <option value="G-08" data-cat="Rooftop">Glamping Anasazi 8 (Suite Rooftop)</option>
                         <option value="G-09" data-cat="Rooftop">Glamping Anasazi 9 (Suite Rooftop)</option>
                         <option value="G-10" data-cat="Rooftop">Glamping Anasazi 10 (Suite Rooftop)</option>
@@ -2334,7 +2594,8 @@
 
                 <div class="form-group">
                     <label class="form-label">Teléfono WhatsApp de tu Reserva:</label>
-                    <input type="text" id="loginGuestPhone" class="form-control" placeholder="Ej. 656 123 4567" required>
+                    <input type="text" id="loginGuestPhone" class="form-control" placeholder="Ej. 656 123 4567"
+                        required>
                 </div>
 
                 <div class="form-group">
@@ -2342,11 +2603,15 @@
                     <input type="password" id="loginGuestPin" class="form-control" placeholder="Ej. 9760" maxlength="6">
                 </div>
 
-                <div id="guestLoginError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:10px 12px;font-size:0.82rem;margin-bottom:10px;line-height:1.4;"></div>
+                <div id="guestLoginError"
+                    style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:10px 12px;font-size:0.82rem;margin-bottom:10px;line-height:1.4;">
+                </div>
 
                 <button type="submit" id="guestLoginSubmitBtn" class="btn-checkout-confirm" style="margin-top:10px;">
                     <span>Entrar a mi Oasis</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
                 </button>
             </form>
 
@@ -2354,13 +2619,16 @@
             <div class="demo-quick-selector">
                 <div class="demo-quick-title">O ingresa con un clic de demostración:</div>
                 <div class="demo-pills-row">
-                    <button class="demo-pill" onclick="quickLoginDemo('G-03', 'Roberto Gómez', '656 123 4567', 'Suite con Jacuzzi')">
+                    <button class="demo-pill"
+                        onclick="quickLoginDemo('G-03', 'Roberto Gómez', '656 123 4567', 'Suite con Jacuzzi')">
                         🌟 Cabaña 3: Roberto Gómez
                     </button>
-                    <button class="demo-pill" onclick="quickLoginDemo('G-07', 'Valeria Mendoza', '614 987 6543', 'Suite Rooftop')">
+                    <button class="demo-pill"
+                        onclick="quickLoginDemo('G-07', 'Valeria Mendoza', '614 987 6543', 'Suite Rooftop')">
                         🌟 Cabaña 7: Valeria Mendoza
                     </button>
-                    <button class="demo-pill" onclick="quickLoginDemo('G-01', 'Carlos Ortiz', '656 443 2190', 'Suite Clásica')">
+                    <button class="demo-pill"
+                        onclick="quickLoginDemo('G-01', 'Carlos Ortiz', '656 443 2190', 'Suite Clásica')">
                         🌟 Cabaña 1: Carlos Ortiz
                     </button>
                 </div>
@@ -2452,29 +2720,34 @@
                 paymentStatus: r.payment_method === 'free'
                     ? 'free'
                     : (r.payment_status === 'paid' ? 'app_prepaid' : (r.payment_method === 'cash_on_delivery' ? 'cash_on_delivery' : 'unpaid_checkout')),
-                time: r.CreatedAt ? new Date(r.CreatedAt).toLocaleString('es-MX', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Reciente',
+                time: r.CreatedAt ? new Date(String(r.CreatedAt).replace(' ', 'T')).toLocaleString('es-MX', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Reciente',
                 status: r.status || 'pending',
                 category: r.category || 'concierge'
             }));
             localStorage.setItem(`anasazi_active_requests_${cabinId}`, JSON.stringify(mappedActive));
 
-            const stayTotal = Number(guestObj.total_amount) || 3000;
+            const stayTotal = Number(guestObj.total_amount ?? guestObj.deal_value ?? 0) || 0;
             const stayPaid = Number(guestObj.amount_paid) || 0;
-            const stayBalance = Number(guestObj.balance_due) ?? Math.max(0, stayTotal - stayPaid);
+            const stayBalance = Number(guestObj.balance_due ?? guestObj.balance_remaining ?? Math.max(0, stayTotal - stayPaid)) || 0;
             const dateRange = (guestObj.checkin_date && guestObj.checkout_date)
                 ? `${guestObj.checkin_date} → ${guestObj.checkout_date}`
                 : 'Estancia Activa';
 
-            const folioRows = [
-                {
+            const folioRows = [];
+            if (stayTotal > 0 || stayBalance > 0 || stayPaid > 0) {
+                folioRows.push({
                     id: 'stay-base',
                     date: dateRange,
                     concept: `Hospedaje — ${guestObj.cabinName}`,
-                    type: stayBalance > 0 ? `Estancia (Pagado: $${stayPaid.toLocaleString()} MXN)` : 'Estancia',
+                    type: stayBalance > 0
+                        ? `Estancia (Anticipo pagado: $${stayPaid.toLocaleString()} MXN)`
+                        : 'Estancia Pagada',
                     amount: stayBalance > 0 ? stayBalance : stayTotal,
                     paymentStatus: stayBalance > 0 ? 'unpaid_checkout' : 'prepaid_reservation'
-                },
-                ...mappedActive.filter(r => r.amount > 0).map(r => ({
+                });
+            }
+            mappedActive.filter(r => r.amount > 0).forEach(r => {
+                folioRows.push({
                     id: 'folio-' + r.id,
                     requestId: r.id,
                     date: r.time,
@@ -2482,8 +2755,8 @@
                     type: r.category === 'food' || r.category === 'kitchen' ? 'Room Service' : (r.category === 'spa' ? 'Spa & Bienestar' : 'Extra / Concierge'),
                     amount: r.amount,
                     paymentStatus: r.paymentStatus
-                }))
-            ];
+                });
+            });
             guestFolioCharges = folioRows;
             localStorage.setItem(`anasazi_folio_${cabinId}`, JSON.stringify(folioRows));
             renderFolioTable();
@@ -2492,40 +2765,46 @@
 
         // ═══════════════════ AUTHENTICATION SYSTEM ═══════════════════
         function initGuestAuth() {
-            // Check URL parameters first (e.g. ?cabin=G-01&phone=5216561234567&guest=Carlos)
             const urlParams = new URLSearchParams(window.location.search);
-            const cabinParam = urlParams.get('cabin') || urlParams.get('cabaña');
-            const guestNameParam = urlParams.get('guest') || urlParams.get('name') || urlParams.get('nombre');
+            const cabinParam = urlParams.get('cabin') || urlParams.get('cabaña') || '';
+            const guestNameParam = urlParams.get('guest') || urlParams.get('name') || urlParams.get('nombre') || '';
             const phoneParam = urlParams.get('phone') || urlParams.get('tel') || '';
+            const pinParam = urlParams.get('pin') || '';
 
-            if (cabinParam && phoneParam) {
-                const cabinId = cabinParam.startsWith('G-') ? cabinParam : (cabinParam.length === 1 ? `G-0${cabinParam}` : `G-${cabinParam}`);
-                verifyAndApplyLiveGuest({ cabin_id: cabinId, phone: phoneParam, guest_name: guestNameParam || '' }, true);
+            const normalizedCabin = cabinParam
+                ? (cabinParam.toUpperCase().startsWith('G-') ? cabinParam.toUpperCase() : (cabinParam.length === 1 ? `G-0${cabinParam}` : `G-${cabinParam}`))
+                : '';
+
+            // Auto-authenticate against WF7-HTL-3 when link includes phone or cabin+guest
+            if (phoneParam || (normalizedCabin && guestNameParam)) {
+                verifyAndApplyLiveGuest({
+                    cabin_id: normalizedCabin,
+                    phone: phoneParam,
+                    guest_name: guestNameParam,
+                    pin: pinParam
+                }, true);
                 return;
             }
 
+            // Only restore verified live sessions from localStorage (never stale Roberto demo sessions)
             const savedSession = localStorage.getItem('anasazi_guest_session');
             if (savedSession) {
                 try {
-                    currentGuest = JSON.parse(savedSession);
-                    applyGuestSession(currentGuest);
-                    if (currentGuest.deal_id) {
+                    const parsed = JSON.parse(savedSession);
+                    if (parsed && parsed.verified === true && parsed.deal_id) {
+                        currentGuest = parsed;
+                        applyGuestSession(currentGuest, true);
                         refreshLiveFolio(currentGuest);
+                        return;
+                    } else {
+                        localStorage.removeItem('anasazi_guest_session');
                     }
-                    return;
-                } catch(e) {
-                    console.error('Error parsing session', e);
+                } catch (e) {
+                    localStorage.removeItem('anasazi_guest_session');
                 }
             }
 
-            if (cabinParam) {
-                const cabinId = cabinParam.startsWith('G-') ? cabinParam : (cabinParam.length === 1 ? `G-0${cabinParam}` : `G-${cabinParam}`);
-                const name = guestNameParam || 'Huésped Anasazi';
-                quickLoginDemo(cabinId, name, '656 123 4567', cabinId.includes('07') || cabinId.includes('08') || cabinId.includes('09') || cabinId.includes('10') ? 'Suite Rooftop' : 'Suite con Jacuzzi');
-                return;
-            }
-
-            // Show Login Modal by default if no session
+            // Always show real Login Modal when no verified session exists
             document.getElementById('guestLoginModal').style.display = 'flex';
         }
 
@@ -2534,15 +2813,29 @@
                 const res = await callKepleadGuestApi({
                     action: 'get_folio',
                     deal_id: guest.deal_id,
+                    deal_row_id: guest.deal_record_id || guest.deal_row_id,
                     phone: guest.phone,
                     cabin_id: guest.cabinId
                 });
                 if (res && res.success) {
+                    if (res.deal) {
+                        currentGuest = {
+                            ...currentGuest,
+                            name: res.deal.guest_name || currentGuest.name,
+                            cabinId: res.deal.room_id || currentGuest.cabinId,
+                            cabinName: res.deal.room_name || currentGuest.cabinName,
+                            checkin_date: res.deal.checkin_date || currentGuest.checkin_date,
+                            checkout_date: res.deal.checkout_date || currentGuest.checkout_date,
+                            total_amount: res.deal.total_amount ?? currentGuest.total_amount,
+                            amount_paid: res.deal.amount_paid ?? currentGuest.amount_paid,
+                            balance_due: res.deal.balance_due ?? currentGuest.balance_due
+                        };
+                    }
                     if (res.payment_config) {
                         currentGuest.payment_config = res.payment_config;
-                        localStorage.setItem('anasazi_guest_session', JSON.stringify(currentGuest));
                         applyPaymentConfigToModal(res.payment_config);
                     }
+                    applyGuestSession(currentGuest, true);
                     if (Array.isArray(res.requests)) {
                         mapBackendRequestsToUi(res.requests, currentGuest);
                     }
@@ -2580,33 +2873,39 @@
                     pin: credentials.pin || ''
                 });
 
-                if (res && res.authenticated && res.guest) {
+                if (res && (res.authenticated || res.success) && res.guest) {
                     const g = res.guest;
-                    const cabinId = g.room_id || credentials.cabin_id || 'G-01';
-                    const isRooftop = String(g.room_name || cabinId).toLowerCase().includes('rooftop') || ['G-07','G-08','G-09','G-10'].includes(cabinId);
+                    const resolvedName = g.guest_name || g.name || credentials.guest_name || 'Huésped Anasazi';
+                    const resolvedCabinId = g.room_id || g.cabinId || credentials.cabin_id || 'G-01';
+                    const resolvedCabinName = g.room_name || g.cabinName || credentials.cabinName || `Glamping Anasazi (${resolvedCabinId})`;
+                    const totalAmt = Number(g.total_amount ?? g.deal_value ?? 0) || 0;
+                    const paidAmt = Number(g.amount_paid ?? 0) || 0;
+                    const balDue = Number(g.balance_due ?? g.balance_remaining ?? Math.max(0, totalAmt - paidAmt)) || 0;
+                    const isRooftop = String(g.category || resolvedCabinName || resolvedCabinId).toLowerCase().includes('rooftop') || ['G-07', 'G-08', 'G-09', 'G-10'].includes(String(resolvedCabinId).toUpperCase());
+
                     const guestData = {
-                        deal_id: g.deal_id || g.deal_record_id,
-                        deal_record_id: g.deal_record_id,
+                        deal_id: g.deal_id || g.deal_row_id,
+                        deal_record_id: g.deal_row_id || g.deal_id,
                         contact_id: g.contact_id || '',
-                        cabinId: cabinId,
-                        cabinName: g.room_name || credentials.cabinName || `Glamping Anasazi (${cabinId})`,
-                        name: g.guest_name || credentials.guest_name || 'Huésped Anasazi',
+                        cabinId: resolvedCabinId,
+                        cabinName: resolvedCabinName,
+                        name: resolvedName,
                         phone: g.phone || credentials.phone || '',
                         checkin_date: g.checkin_date || '',
                         checkout_date: g.checkout_date || '',
-                        total_amount: Number(g.total_amount) || 0,
-                        amount_paid: Number(g.amount_paid) || 0,
-                        balance_due: Number(g.balance_due) || 0,
+                        total_amount: totalAmt,
+                        amount_paid: paidAmt,
+                        balance_due: balDue,
                         payment_config: res.payment_config || {},
                         category: isRooftop ? 'Rooftop' : 'Suite',
                         verified: true,
                         loginTime: new Date().toISOString()
                     };
-                    applyGuestSession(guestData);
+                    applyGuestSession(guestData, true);
                     applyPaymentConfigToModal(res.payment_config);
                     mapBackendRequestsToUi(res.requests || [], guestData);
                     document.getElementById('guestLoginModal').style.display = 'none';
-                    showToast(`✨ ¡Bienvenido a tu santuario, ${guestData.name.split(' ')[0]}!`);
+                    showToast(`✨ ¡Bienvenido a tu santuario, ${resolvedName.split(' ')[0]}!`);
                     return true;
                 }
 
@@ -2616,7 +2915,7 @@
                 }
 
                 if (errBox) {
-                    errBox.textContent = res?.message || 'No encontramos una reserva activa con ese teléfono/cabaña. Verifica tus datos o usa uno de los accesos de demostración.';
+                    errBox.textContent = res?.message || 'No encontramos una reserva activa con ese teléfono o nombre. Verifica tus datos o usa uno de los accesos de demostración.';
                     errBox.style.display = 'block';
                 }
                 return false;
@@ -2647,7 +2946,7 @@
             e.preventDefault();
             const cabinSelect = document.getElementById('loginCabinSelect');
             const cabinId = cabinSelect.value;
-            const cabinName = cabinSelect.options[cabinSelect.selectedIndex].text;
+            const cabinName = cabinId ? cabinSelect.options[cabinSelect.selectedIndex].text : '';
             const guestName = document.getElementById('loginGuestName').value.trim();
             const guestPhone = document.getElementById('loginGuestPhone').value.trim();
             const guestPin = document.getElementById('loginGuestPin').value.trim();
@@ -2664,48 +2963,74 @@
         function quickLoginDemo(cabinId, name, phone, cat) {
             const guestData = {
                 cabinId: cabinId,
-                cabinName: `Glamping Anasazi ${parseInt(cabinId.replace('G-',''))} (${cat})`,
+                cabinName: `Glamping Anasazi ${parseInt(cabinId.replace('G-', ''))} (${cat})`,
                 name: name,
                 phone: phone,
                 pin: '1234',
                 category: cat,
+                verified: false,
+                isDemo: true,
                 loginTime: new Date().toISOString()
             };
-            applyGuestSession(guestData);
+            applyGuestSession(guestData, false);
             document.getElementById('guestLoginModal').style.display = 'none';
-            showToast(`✨ Ingresado como ${name} (${guestData.cabinName})`);
+            showToast(`✨ Modo Demo: ${name} (${guestData.cabinName})`);
         }
 
-        function applyGuestSession(guest) {
+        function applyGuestSession(guest, skipLocalFolio = false) {
             currentGuest = guest;
-            localStorage.setItem('anasazi_guest_session', JSON.stringify(guest));
+            if (guest.verified) {
+                localStorage.setItem('anasazi_guest_session', JSON.stringify(guest));
+            } else {
+                localStorage.removeItem('anasazi_guest_session');
+            }
 
-            // Update UI elements
+            const firstName = String(guest.name || 'Huésped').trim().split(' ')[0] || 'Huésped';
             document.getElementById('headerCabinBadge').style.display = 'flex';
-            document.getElementById('headerCabinLabel').textContent = guest.cabinId;
-            document.getElementById('welcomeGuestTitle').textContent = `Bienvenido, ${guest.name.split(' ')[0]}`;
-            document.getElementById('welcomeCabinCategory').textContent = guest.cabinName;
-            document.getElementById('folioGuestName').textContent = guest.name;
-            document.getElementById('folioCabinName').textContent = guest.cabinName;
+            document.getElementById('headerCabinLabel').textContent = guest.cabinId || '—';
+            document.getElementById('welcomeGuestTitle').textContent = `Bienvenido, ${firstName}`;
+            document.getElementById('welcomeCabinCategory').textContent = guest.cabinName || guest.cabinId || 'Tu Glamping';
+            document.getElementById('folioGuestName').textContent = guest.name || 'Huésped';
+            document.getElementById('folioCabinName').textContent = guest.cabinName || guest.cabinId || '—';
+
+            const checkoutEl = document.getElementById('welcomeCheckoutInfo');
+            if (checkoutEl) {
+                if (guest.checkin_date && guest.checkout_date) {
+                    checkoutEl.textContent = `Estancia: ${guest.checkin_date} → ${guest.checkout_date} (Check-out 11:00 AM)`;
+                } else {
+                    checkoutEl.textContent = 'Check-out: 11:00 AM';
+                }
+            }
+
+            const waBtn = document.getElementById('weatherWhatsappBtn');
+            if (waBtn) {
+                const msg = `Hola Recepcion Anasazi, soy ${guest.name} en ${guest.cabinName || guest.cabinId} y tengo una consulta`;
+                waBtn.href = `https://wa.me/526562973553?text=${encodeURIComponent(msg)}`;
+            }
 
             // Generate personalized door lock code based on cabin number
-            const num = parseInt(guest.cabinId.replace('G-','')) || 3;
+            const num = parseInt(String(guest.cabinId || '').replace(/\D/g, '')) || 3;
             const doorCode = `${num * 1234 + 819}`.slice(-4) + ' #';
             document.getElementById('doorLockCodeDisplay').textContent = doorCode;
 
             // Update hero image if rooftop or suite
             const heroImg = document.getElementById('cabinHeroImg');
-            if (guest.category.toLowerCase().includes('rooftop')) {
+            if (String(guest.category || '').toLowerCase().includes('rooftop')) {
                 heroImg.src = 'assets/images/glamping_suite.jpg';
             } else {
                 heroImg.src = 'assets/images/glamping_basico.jpg';
             }
 
-            loadGuestFolio();
-            renderActiveRequestsList();
+            if (!skipLocalFolio) {
+                loadGuestFolio();
+                renderActiveRequestsList();
+            }
         }
 
         function showChangeCabinModal() {
+            localStorage.removeItem('anasazi_guest_session');
+            const errBox = document.getElementById('guestLoginError');
+            if (errBox) errBox.style.display = 'none';
             document.getElementById('guestLoginModal').style.display = 'flex';
         }
 
@@ -2747,8 +3072,8 @@
             const container = document.getElementById('foodMenuGrid');
             if (!container) return;
 
-            const filtered = filterCategory === 'all' 
-                ? MENU_DATA 
+            const filtered = filterCategory === 'all'
+                ? MENU_DATA
                 : MENU_DATA.filter(item => item.cat === filterCategory);
 
             let html = '';
@@ -2804,7 +3129,7 @@
             const countEl = document.getElementById(`count-${itemId}`);
             if (countEl) countEl.textContent = cart[itemId];
             updateCartUI();
-            
+
             const item = MENU_DATA.find(i => i.id === itemId);
             showToast(`🛒 Agregado: ${item ? item.title : 'Artículo'}`);
         }
@@ -2933,7 +3258,7 @@
 
             if (paymentMethod === 'app_prepaid') {
                 toggleCartDrawer();
-                openPaymentGatewayModal(title, totalMonto, function(pgMethod) {
+                openPaymentGatewayModal(title, totalMonto, function (pgMethod) {
                     finalizeCartOrder('paid_' + pgMethod);
                 });
                 return;
@@ -2944,7 +3269,7 @@
 
             // Optional direct WhatsApp ping to Kitchen/Reception
             const waText = encodeURIComponent(`🍽️ *NUEVA ORDEN ROOM SERVICE*\nCabaña: ${guest.cabinName}\nHuésped: ${guest.name}\n\n*Detalle:*\n${itemSummaryList.join('\n')}\n\n*Total:* $${totalMonto} MXN\n*Pago:* ${paymentMethod === 'unpaid_checkout' ? 'Cargar a Cabaña (Check-out)' : paymentMethod === 'app_prepaid' ? 'Pre-pagado en App' : 'Efectivo al recibir'}\n*Nota:* ${deliveryNote || 'Ninguna'}`);
-            
+
             setTimeout(() => {
                 if (confirm('¿Deseas enviar confirmación automática por WhatsApp a la cocina de Black Olive?')) {
                     window.open(`https://wa.me/526562973553?text=${waText}`, '_blank');
@@ -3028,13 +3353,13 @@
             };
             spaSelectedPeople = 1;
             spaSelectedTime = 'Hoy 4:00 PM';
-            
+
             document.getElementById('spaModalTitle').textContent = serviceName;
             document.getElementById('spaModalBasePrice').textContent = `$${basePrice.toLocaleString()} MXN / persona`;
             document.getElementById('spaPeopleCount').textContent = '1';
             document.getElementById('spaPersonLabel').textContent = '1 Huésped';
             document.getElementById('spaTotalDisplay').textContent = `$${basePrice.toLocaleString()} MXN`;
-            
+
             // Reset chips
             document.querySelectorAll('#spaTimeChips .spa-chip').forEach((chip, idx) => {
                 chip.classList.toggle('active', idx === 0);
@@ -3044,7 +3369,7 @@
                 customInput.style.display = 'none';
                 customInput.value = '';
             }
-            
+
             document.getElementById('spaBookingModal').style.display = 'flex';
         }
 
@@ -3084,10 +3409,10 @@
             const finalTime = isCustom ? (customInput.value.trim() || 'Horario coordinado con huésped') : spaSelectedTime;
             const totalAmount = currentSpaItem.basePrice * spaSelectedPeople;
             const guest = currentGuest || { cabinId: 'G-03', cabinName: 'Glamping Anasazi 3 (Suite)', name: 'Roberto Gómez', phone: '656 123 4567' };
-            
+
             const paymentModeRadio = document.querySelector('input[name="spaPaymentMode"]:checked');
             const paymentMode = paymentModeRadio ? paymentModeRadio.value : 'room_charge';
-            
+
             const serviceTitle = `${currentSpaItem.name} (${spaSelectedPeople} ${spaSelectedPeople === 1 ? 'persona' : 'personas'} · ${finalTime})`;
 
             if (actionType === 'cart') {
@@ -3110,7 +3435,7 @@
             // If "Pagar Ahora en Línea" is selected
             if (paymentMode === 'pay_now') {
                 closeSpaBookingModal();
-                openPaymentGatewayModal(serviceTitle, totalAmount, function(method) {
+                openPaymentGatewayModal(serviceTitle, totalAmount, function (method) {
                     submitFinalSpaOrder(serviceTitle, totalAmount, 'paid_' + method, finalTime, guest);
                 });
                 return;
@@ -3177,7 +3502,7 @@
             const refCode = document.getElementById('speiRefCode');
             if (refCode) refCode.textContent = (guest.cabinName || guest.cabinId || 'CABAÑA').toUpperCase();
             if (guest.payment_config) applyPaymentConfigToModal(guest.payment_config);
-            
+
             switchPgTab('spei');
             document.getElementById('paymentGatewayModal').style.display = 'flex';
         }
@@ -3287,7 +3612,7 @@
 
             if (paymentMode === 'pay_now') {
                 closePaidRequestModal();
-                openPaymentGatewayModal(fullTitle, totalAmount, function(method) {
+                openPaymentGatewayModal(fullTitle, totalAmount, function (method) {
                     submitFinalPaidRequestOrder(fullTitle, totalAmount, 'paid_' + method, note, guest);
                 });
                 return;
@@ -3347,7 +3672,7 @@
             try {
                 const saved = localStorage.getItem(`anasazi_active_requests_${cabinId}`);
                 if (saved) return JSON.parse(saved);
-            } catch(e) {}
+            } catch (e) { }
             const initialSeed = [
                 {
                     id: 'req-seed-1',
@@ -3405,13 +3730,13 @@
             list.forEach(req => {
                 const isPaidStatus = req.paymentStatus === 'app_prepaid' || (req.paymentStatus && req.paymentStatus.startsWith('paid_'));
                 const isFree = req.amount === 0 || req.paymentStatus === 'free';
-                const paymentLabel = isFree 
+                const paymentLabel = isFree
                     ? '<span style="color:#6b5744;background:#f5f0e8;padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">Cortesía</span>'
                     : isPaidStatus
-                    ? '<span style="color:#15803d;background:#f0fdf4;padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">✓ Pre-pagado Digital</span>'
-                    : req.paymentStatus === 'cash' || req.paymentStatus === 'cash_on_delivery'
-                    ? '<span style="color:#0284c7;background:#f0f9ff;padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">Efectivo en Cabaña</span>'
-                    : '<span style="color:#b85c38;background:rgba(184,92,56,0.1);padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">Cargo a Cabaña ($' + req.amount + ' MXN)</span>';
+                        ? '<span style="color:#15803d;background:#f0fdf4;padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">✓ Pre-pagado Digital</span>'
+                        : req.paymentStatus === 'cash' || req.paymentStatus === 'cash_on_delivery'
+                            ? '<span style="color:#0284c7;background:#f0f9ff;padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">Efectivo en Cabaña</span>'
+                            : '<span style="color:#b85c38;background:rgba(184,92,56,0.1);padding:2px 7px;border-radius:100px;font-size:0.72rem;font-weight:600;">Cargo a Cabaña ($' + req.amount + ' MXN)</span>';
 
                 html += `
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--cream);border:1px solid var(--border);transition:all 0.2s ease;">
@@ -3454,8 +3779,8 @@
 
             // If it had a folio entry, remove it
             if (req) {
-                guestFolioCharges = guestFolioCharges.filter(item => 
-                    item.requestId !== reqId && 
+                guestFolioCharges = guestFolioCharges.filter(item =>
+                    item.requestId !== reqId &&
                     !(req.amount > 0 && item.concept === req.title && item.paymentStatus !== 'prepaid_reservation')
                 );
                 saveFolio();
@@ -3468,7 +3793,7 @@
                 let q = JSON.parse(localStorage.getItem(queueKey) || '[]');
                 q = q.filter(item => item.id !== reqId);
                 localStorage.setItem(queueKey, JSON.stringify(q));
-            } catch(e) {}
+            } catch (e) { }
 
             showToast('🗑️ Petición cancelada exitosamente.');
         }
@@ -3617,7 +3942,7 @@
                 const currentQueue = JSON.parse(localStorage.getItem(queueKey) || '[]');
                 currentQueue.unshift(orderObj);
                 localStorage.setItem(queueKey, JSON.stringify(currentQueue));
-            } catch(e) {
+            } catch (e) {
                 console.warn('LocalStorage queue error', e);
             }
 
@@ -3635,6 +3960,7 @@
                 const res = await callKepleadGuestApi({
                     action: 'create_order',
                     deal_id: currentGuest?.deal_id || '',
+                    deal_row_id: currentGuest?.deal_record_id || currentGuest?.deal_id || '',
                     contact_id: currentGuest?.contact_id || '',
                     phone: orderObj.guest_phone || currentGuest?.phone || '',
                     guest_name: orderObj.guest_name || currentGuest?.name || '',
@@ -3644,10 +3970,12 @@
                     request_summary: orderObj.title + (orderObj.notes ? ` (Nota: ${orderObj.notes})` : ''),
                     total_amount: Number(orderObj.amount) || 0,
                     payment_method: mappedMethod,
-                    source: 'guest_portal'
+                    origin: 'app',
+                    source: 'guest_portal',
+                    simulated: Boolean(currentGuest?.isDemo && !currentGuest?.verified)
                 });
                 if (res && res.success) {
-                    console.log('✅ Synced to KepLead WF7-HTL-3:', res.request?.Id || res);
+                    console.log('✅ Synced to KepLead WF7-HTL-3:', res.request_id || res);
                 }
             } catch (err) {
                 console.warn('WF7-HTL-3 order sync warning (saved locally):', err.message);
@@ -3702,5 +4030,5 @@
         }
     </script>
 </body>
-</html>
 
+</html>
