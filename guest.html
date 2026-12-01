@@ -1635,7 +1635,8 @@
                             <span class="pass-card-label">Red Wi-Fi</span>
                         </div>
                         <div class="pass-card-value" id="wifiSsidDisplay">CountryRanch</div>
-                        <div id="wifiSubDisplay" style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Red del complejo Country Ranch · Conexión incluida</div>
+                        <div id="wifiSubDisplay" style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Red
+                            del complejo Country Ranch · Conexión incluida</div>
                     </div>
                     <button id="copyWifiBtn" class="btn-copy" onclick="copyWifiAccess()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1661,7 +1662,9 @@
                             <span class="pass-card-label">Portón Eléctrico (Country Ranch)</span>
                         </div>
                         <div class="pass-card-value" id="doorLockCodeDisplay">2302</div>
-                        <div id="doorLockSubDisplay" style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Portón automático · Llaves en mano al llegar · Guarda-llave check-out: <strong>0000</strong></div>
+                        <div id="doorLockSubDisplay"
+                            style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Portón automático ·
+                            Llaves en mano al llegar · Guarda-llave check-out: <strong>0000</strong></div>
                     </div>
                     <button id="copyGateBtn" class="btn-copy" onclick="copyGateCode()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1697,7 +1700,8 @@
                         <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:12px;">Atardecer 6:45 PM •
                             Cielo nocturno despejado</div>
                     </div>
-                    <a id="weatherWhatsappBtn" href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20necesito%20asistencia"
+                    <a id="weatherWhatsappBtn"
+                        href="https://wa.me/526562973553?text=Hola%20Recepcion%20Anasazi%2C%20necesito%20asistencia"
                         target="_blank" class="btn-copy" style="text-decoration:none;">
                         💬 Contactar Recepción
                     </a>
@@ -2007,8 +2011,8 @@
                     <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:14px;">Indicaciones visuales paso a
                         paso para acceder al complejo desde la carretera Panamericana hacia Samalayuca.</p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                        <a href="https://maps.app.goo.gl/VKob731SbUP5bgix9?g_st=ipc" target="_blank"
-                            class="btn-copy" style="width:auto;text-decoration:none;">
+                        <a href="https://maps.app.goo.gl/VKob731SbUP5bgix9?g_st=ipc" target="_blank" class="btn-copy"
+                            style="width:auto;text-decoration:none;">
                             📍 Abrir en Google Maps
                         </a>
                         <a href="https://waze.com/ul?q=Glamping+Anasazi+Samalayuca" target="_blank" class="btn-copy"
@@ -4012,8 +4016,7 @@
         }
 
         function copyWifiAccess() {
-            const ac = currentGuest?.access_config || {};
-            const val = ac.wifi_password || ac.wifi_ssid || 'CountryRanch';
+            const ac = currentGuest?.access_config || {};   onst val = ac.wifi_password || ac.wifi_ssid || 'CountryRanch';
             const label = ac.wifi_password ? `¡Clave Wi-Fi (${val}) copiada!` : `¡Red Wi-Fi (${val}) copiada!`;
             copyToClipboard(val, label);
         }

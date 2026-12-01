@@ -4338,44 +4338,19 @@
     } catch(e) {}
 
     function fetchLiveAirbnbOccupancy() {
-        var NOCODB_URL = 'https://nocodb.keplead.com/api/v2/tables/mjks1fw53pp9z9e/records?where=(tenant_id,eq,glamping-anasazi)&limit=250&_t=' + Date.now();
-        var NOCODB_TOKEN = 'KyVDo-wpuDO5bQhDkpPEW3EXh1W8cDSP_VAiomGJ';
+        var AVAIL_URL = 'https://n8n.keplead.com/webhook/hospitality-availability?tenant=glamping-anasazi&_t=' + Date.now();
         
-        fetch(NOCODB_URL, {
-            method: 'GET',
-            headers: {
-                'xc-token': NOCODB_TOKEN,
-                'Content-Type': 'application/json'
-            }
+        fetch(AVAIL_URL, {
+            method: 'GET'
         })
         .then(function(r) { return r.json(); })
         .then(function(data) {
-            var list = data.list || data.records || [];
-            if (!list || !list.length) return;
-            
-            var newOcc = { suite: {}, rooftop: {} };
-            list.forEach(function(deal) {
-                if (!deal.checkin_date || !deal.checkout_date) return;
-                var st = String(deal.stage || '').toLowerCase();
-                if (['closed_lost', 'lost', 'dead_file'].includes(st)) return;
-                
-                var roomNum = deal.room_id || '';
-                var cat = (roomNum.includes('07') || roomNum.includes('08') || roomNum.includes('09') || roomNum.includes('10') || String(deal.room_name).toLowerCase().includes('rooftop')) ? 'rooftop' : 'suite';
-                
-                var cur = new Date(deal.checkin_date + 'T12:00:00');
-                var out = new Date(deal.checkout_date + 'T12:00:00');
-                while (cur < out) {
-                    var ds = cur.toISOString().slice(0, 10);
-                    if (!newOcc[cat][ds]) newOcc[cat][ds] = [];
-                    var uid = roomNum || ('deal-' + deal.Id);
-                    if (newOcc[cat][ds].indexOf(uid) === -1) newOcc[cat][ds].push(uid);
-                    cur.setDate(cur.getDate() + 1);
-                }
-            });
-            
-            ANASAZI_OCCUPANCY = newOcc;
+            var occ = data && data.occupancy;
+            if (!occ || !occ.suite || !occ.rooftop) return;
+
+            ANASAZI_OCCUPANCY = occ;
             try {
-                localStorage.setItem('anasazi_live_occupancy', JSON.stringify(newOcc));
+                localStorage.setItem('anasazi_live_occupancy', JSON.stringify(occ));
             } catch(e) {}
             
             // Re-render if calendar is currently visible in step 2
