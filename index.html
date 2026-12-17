@@ -4646,16 +4646,17 @@
             submitBtn.disabled = true;
             submitBtn.textContent = L === 'es' ? 'Conectando con PayPal...' : 'Connecting to PayPal...';
         }
+        var isTestDollar = window.location.search.indexOf('test_paypal=1') !== -1;
         var payload = {
             name: res.name,
             phone: res.phone,
-            accommodation: res.accTitle,
+            accommodation: isTestDollar ? '[TEST $1] ' + res.accTitle : res.accTitle,
             checkin: BK.checkin.toISOString().slice(0,10),
             checkout: BK.checkout.toISOString().slice(0,10),
             nights: res.nights,
-            amount: res.total,
-            total: res.total,
-            currency: 'MXN',
+            amount: isTestDollar ? 1.00 : res.total,
+            total: isTestDollar ? 1.00 : res.total,
+            currency: isTestDollar ? 'USD' : 'MXN',
             payment_method: 'paypal',
             guests: res.guests,
             comments: res.comments,
