@@ -4639,8 +4639,13 @@
         }
     }
 
-    function processPayPalPayment(res) {
-        var pmLabels = {transfer:'Transferencia Bancaria / SPEI', paypal:'PayPal'};
+    async function processPayPalPayment(res) {
+        var submitBtn = document.getElementById('bkSubmitBtn');
+        var origText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = L === 'es' ? 'Conectando con PayPal...' : 'Connecting to PayPal...';
+        }
         var payload = {
             name: res.name,
             phone: res.phone,
@@ -4648,33 +4653,40 @@
             checkin: BK.checkin.toISOString().slice(0,10),
             checkout: BK.checkout.toISOString().slice(0,10),
             nights: res.nights,
+            amount: res.total,
             total: res.total,
+            currency: 'MXN',
             payment_method: 'paypal',
             guests: res.guests,
             comments: res.comments,
             source: 'website',
-            tenant_id: (window.KEPLEAD_CONFIG||{}).tenant_id,
+            tenant_id: (window.KEPLEAD_CONFIG||{}).tenant_id || 'glamping-anasazi',
+            return_url: window.location.href,
+            cancel_url: window.location.href,
             timestamp: new Date().toISOString()
         };
         try {
-            fetch((window.KEPLEAD_CONFIG||{}).webhook_url||'', {
+            var resp = await fetch('https://n8n.keplead.com/webhook/website-paypal-checkout', {
                 method: 'POST',
                 headers: {'Content-Type':'application/json'},
                 body: JSON.stringify(payload)
-            }).catch(function(){});
-        } catch(err){}
-
-        // Redirect to PayPal checkout with reservation data
-        var itemName = encodeURIComponent('Glamping Anasazi - ' + res.accTitle + ' (' + res.nights + ' noches)');
-        var paypalUrl = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent('reservaciones@glampinganasazi.com') +
-            '&item_name=' + itemName +
-            '&amount=' + res.total +
-            '&currency_code=MXN' +
-            '&no_shipping=1&return=' + encodeURIComponent(window.location.href);
-
-        // Open PayPal in new window/tab
-        window.open(paypalUrl, '_blank');
-        bkGoStep('success');
+            });
+            var data = await resp.json();
+            if (data && data.approval_url) {
+                window.location.href = data.approval_url;
+                return;
+            }
+            throw new Error((data && data.error) || 'PayPal checkout unavailable');
+        } catch(err) {
+            console.error('PayPal Checkout Error:', err);
+            alert(L === 'es'
+                ? 'No se pudo iniciar PayPal en este momento. Por favor intenta con Transferencia SPEI o contáctanos por WhatsApp.'
+                : 'Could not start PayPal checkout right now. Please try Bank Transfer or contact us on WhatsApp.');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = origText;
+            }
+        }
     }
 
     function openTransferModal(res) {
