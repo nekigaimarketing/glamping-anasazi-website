@@ -1,0 +1,11 @@
+{
+  "name": "glamping-anasazi-guest",
+  "main": "index.js",
+  "compatibility_date": "2026-12-10",
+  "routes": [
+    {
+      "pattern": "guest.glampinganasazi.com",
+      "custom_domain": true
+    }
+  ]
+}
