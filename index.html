@@ -3383,8 +3383,8 @@
                                 <div class="bk-summary-dates" id="bkSummaryDates"></div>
                                 <div class="bk-summary-row"><span data-lang-es="Tarifa por noche" data-lang-en="Nightly rate">Tarifa por noche</span><span id="bkSumNightly"></span></div>
                                 <div class="bk-summary-row"><span id="bkSumNightsLabel">Noches</span><span id="bkSumNightsVal"></span></div>
-                                <div class="bk-summary-row"><span data-lang-es="Limpieza" data-lang-en="Cleaning">Limpieza</span><span>$500 MXN</span></div>
-                                <div class="bk-summary-row"><span>IVA (16%)</span><span id="bkSumIVA"></span></div>
+                                <div class="bk-summary-row"><span data-lang-es="Limpieza" data-lang-en="Cleaning">Limpieza</span><span data-lang-es="Incluida" data-lang-en="Included">Incluida</span></div>
+                                <div class="bk-summary-row"><span data-lang-es="Factura (IVA 8%)" data-lang-en="Invoice (8% tax)">Factura (IVA 8%)</span><span id="bkSumIVA" data-lang-es="Opcional" data-lang-en="Optional">Opcional</span></div>
                                 <div class="bk-summary-total-row"><span data-lang-es="Total" data-lang-en="Total">Total</span><span id="bkSumTotal"></span></div>
                             </div>
                         </div>
@@ -3552,16 +3552,20 @@
                 </div>
                 <div class="bank-row">
                     <span class="bank-row-label">Banco:</span>
-                    <span class="bank-row-val">BBVA Bancomer</span>
+                    <span class="bank-row-val">Banorte</span>
                 </div>
                 <div class="bank-row">
                     <span class="bank-row-label">Beneficiario:</span>
                     <span class="bank-row-val">Grupo Befued S.A. de C.V.</span>
                 </div>
                 <div class="bank-row">
+                    <span class="bank-row-label">N° de Cuenta:</span>
+                    <span class="bank-row-val">1041304346</span>
+                </div>
+                <div class="bank-row">
                     <span class="bank-row-label">CLABE Interbancaria:</span>
                     <div style="display:flex;align-items:center;">
-                        <span class="bank-row-val" id="bankClabe">012180015948372619</span>
+                        <span class="bank-row-val" id="bankClabe">072164010413043466</span>
                         <button type="button" class="bank-copy-btn" onclick="copyClabe()">Copiar</button>
                     </div>
                 </div>
@@ -4566,14 +4570,14 @@
     function renderBkSummary(){
         var acc=D.acc[BK.acc], nights=Math.round((BK.checkout-BK.checkin)/(864e5));
         var nightly=parseInt(acc.price.replace(/[^0-9]/g,''));
-        var subtotal=nightly*nights, cleaning=500, iva=Math.round((subtotal+cleaning)*0.16), total=subtotal+cleaning+iva;
+        var subtotal=nightly*nights, total=subtotal;
         var si=document.getElementById('bkSummaryImg'); if(si)si.src=acc.img;
         var sn=document.getElementById('bkSummaryName'); if(sn)sn.textContent=t(acc.title);
         var sd=document.getElementById('bkSummaryDates'); if(sd)sd.textContent=bkDateLabel(BK.checkin)+' → '+bkDateLabel(BK.checkout);
         var sni=document.getElementById('bkSumNightly'); if(sni)sni.textContent=acc.price+' MXN';
         var snl=document.getElementById('bkSumNightsLabel'); if(snl)snl.textContent=nights+(L==='es'?' noche'+(nights>1?'s':''):(nights>1?' nights':' night'));
         var snv=document.getElementById('bkSumNightsVal'); if(snv)snv.textContent='$'+(nightly*nights).toLocaleString()+' MXN';
-        var siv=document.getElementById('bkSumIVA'); if(siv)siv.textContent='$'+iva.toLocaleString()+' MXN';
+        var siv=document.getElementById('bkSumIVA'); if(siv)siv.textContent=L==='es'?'Opcional (+8% si requieres factura)':'Optional (+8% if invoice needed)';
         var st=document.getElementById('bkSumTotal'); if(st)st.textContent='$'+total.toLocaleString()+' MXN';
     }
 
@@ -4616,8 +4620,7 @@
         if(!BK.pm) BK.pm = 'transfer';
 
         var acc=D.acc[BK.acc], nights=Math.round((BK.checkout-BK.checkin)/(864e5));
-        var nightly=parseInt(acc.price.replace(/[^0-9]/g,'')), subtotal=nightly*nights, cleaning=500;
-        var iva=Math.round((subtotal+cleaning)*0.16), total=subtotal+cleaning+iva;
+        var nightly=parseInt(acc.price.replace(/[^0-9]/g,'')), subtotal=nightly*nights, total=subtotal;
 
         // Store reservation data on BK for modal/actions
         BK.currentReservation = {
@@ -4646,17 +4649,23 @@
             submitBtn.disabled = true;
             submitBtn.textContent = L === 'es' ? 'Conectando con PayPal...' : 'Connecting to PayPal...';
         }
-        var isTestDollar = window.location.search.indexOf('test_paypal=1') !== -1;
+        var qp = new URLSearchParams(window.location.search);
+        var testParam = qp.get('test_paypal');
+        var isTestDollar = testParam === '1';
+        var isTestFiveMxn = testParam === '5mxn';
+        var testAmount = isTestDollar ? 1.00 : (isTestFiveMxn ? 5.00 : res.total);
+        var testCurrency = isTestDollar ? 'USD' : 'MXN';
+        var testLabel = isTestDollar ? '[TEST $1 USD] ' : (isTestFiveMxn ? '[TEST $5 MXN] ' : '');
         var payload = {
             name: res.name,
             phone: res.phone,
-            accommodation: isTestDollar ? '[TEST $1] ' + res.accTitle : res.accTitle,
+            accommodation: testLabel + res.accTitle,
             checkin: BK.checkin.toISOString().slice(0,10),
             checkout: BK.checkout.toISOString().slice(0,10),
             nights: res.nights,
-            amount: isTestDollar ? 1.00 : res.total,
-            total: isTestDollar ? 1.00 : res.total,
-            currency: isTestDollar ? 'USD' : 'MXN',
+            amount: testAmount,
+            total: testAmount,
+            currency: testCurrency,
             payment_method: 'paypal',
             guests: res.guests,
             comments: res.comments,
@@ -4794,7 +4803,7 @@
             '📅 *Salida:* ' + bkDateLabel(BK.checkout) + ' (' + res.nights + ' noches)\n' +
             '👥 *Huéspedes:* ' + res.guests + '\n' +
             '💰 *Total Transferencia:* $' + res.total.toLocaleString() + ' MXN\n' +
-            '🏦 *Banco Destino:* BBVA Bancomer (CLABE: 012180015948372619)\n' +
+            '🏦 *Banco Destino:* Banorte (Cuenta: 1041304346 | CLABE: 072164010413043466)\n' +
             '📎 *Estado Comprobante:* ' + hasVoucherText + '\n' +
             (res.comments ? '💬 *Comentarios:* ' + res.comments + '\n' : '') +
             '\n_¡Hola equipo de Glamping Anasazi! Confirmo mi solicitud de reserva por transferencia bancaria._';
@@ -4804,10 +4813,35 @@
         bkGoStep('success');
     }
 
+    function showPayPalStatusBanner() {
+        var params = new URLSearchParams(window.location.search);
+        var status = params.get('paypal_status');
+        var dealId = params.get('deal') || '';
+        if (!status) return;
+        var isOk = status === 'success';
+        var existing = document.getElementById('paypalStatusBanner');
+        if (existing) existing.remove();
+        var banner = document.createElement('div');
+        banner.id = 'paypalStatusBanner';
+        banner.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99999;max-width:92vw;width:560px;padding:14px 44px 14px 18px;border-radius:14px;font-family:inherit;font-size:0.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,0.22);' + (isOk ? 'background:#166534;color:#ffffff;border:1px solid #22c55e;' : 'background:#78350f;color:#fef3c7;border:1px solid #f59e0b;');
+        banner.textContent = isOk
+            ? ('✅ ¡Pago con PayPal recibido! Tu reserva' + (dealId ? ' #' + dealId : '') + ' quedó registrada y recibirás confirmación por WhatsApp.')
+            : '⚠️ Pago con PayPal cancelado. Puedes intentar nuevamente o elegir Transferencia SPEI.';
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.setAttribute('aria-label', 'Cerrar');
+        closeBtn.style.cssText = 'position:absolute;top:8px;right:12px;background:transparent;border:none;color:inherit;font-size:22px;cursor:pointer;line-height:1;';
+        closeBtn.onclick = function() { banner.remove(); };
+        banner.appendChild(closeBtn);
+        document.body.appendChild(banner);
+    }
+
     // Inicialización inmediata y segura
     function init() {
         build();
         applyHeroText();
+        showPayPalStatusBanner();
         // Force hero video play
         var heroVid = document.querySelector('#hero video');
         if (heroVid) {
