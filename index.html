@@ -2754,6 +2754,23 @@
         @media(max-width:900px){.bk-acc-grid{grid-template-columns:1fr;}.bk-step3-grid{grid-template-columns:1fr;}.bk-summary-stick{position:static;}}
         @media(max-width:700px){.art-lb-inner{grid-template-columns:1fr;overflow-y:auto;}.art-lb-img{aspect-ratio:16/9 !important;}}
         @media(max-width:600px){.art-grid{grid-template-columns:1fr;}.art-page-header,.art-grid-wrap{padding-left:24px;padding-right:24px;}.bk-payment-grid{grid-template-columns:1fr;}.bk-steps{transform:scale(0.82);transform-origin:center;}}
+        .receipt-card { max-width: 560px; margin: 22px auto 26px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 24px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+        .receipt-badge { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.4px; }
+        .receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; padding: 14px 0; margin: 12px 0; }
+        .receipt-item-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .receipt-item-val { font-size: 0.94rem; font-weight: 600; color: #0f172a; word-break: break-word; }
+        .receipt-total-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.15rem; font-weight: 700; color: #166534; padding-top: 6px; }
+        .receipt-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+        .receipt-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: opacity 0.2s; }
+        .receipt-btn:hover { opacity: 0.9; }
+        .receipt-btn-print { background: #1e293b; color: #ffffff; }
+        .receipt-btn-dl { background: #166534; color: #ffffff; }
+        @media print {
+            body * { visibility: hidden !important; }
+            #bk-panel-success, #bk-panel-success * { visibility: visible !important; }
+            #bk-panel-success { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; padding: 20px !important; }
+            .receipt-actions, .bk-success-btn, #navbar, footer { display: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -3410,8 +3427,9 @@
             <div class="bk-step-panel" id="bk-panel-success">
                 <div class="bk-success">
                     <div class="bk-success-icon">🌵</div>
-                    <h2 class="bk-success-title" data-lang-es="¡Solicitud Enviada!" data-lang-en="Request Sent!">¡Solicitud Enviada!</h2>
-                    <p class="bk-success-msg" data-lang-es="Tu información fue procesada exitosamente. En breve, un miembro de nuestro equipo se pondrá en contacto contigo para confirmar tu reserva y proporcionarte todos los detalles." data-lang-en="Your information was successfully processed. Shortly, a member of our team will contact you to confirm your booking and provide all details.">Tu información fue procesada exitosamente. En breve, un miembro de nuestro equipo se pondrá en contacto contigo para confirmar tu reserva y proporcionarte todos los detalles.</p>
+                    <h2 class="bk-success-title" id="bkSuccessTitle" data-lang-es="¡Solicitud Enviada!" data-lang-en="Request Sent!">¡Solicitud Enviada!</h2>
+                    <p class="bk-success-msg" id="bkSuccessMsg" data-lang-es="Tu información fue procesada exitosamente. En breve, un miembro de nuestro equipo se pondrá en contacto contigo para confirmar tu reserva y proporcionarte todos los detalles." data-lang-en="Your information was successfully processed. Shortly, a member of our team will contact you to confirm your booking and provide all details.">Tu información fue procesada exitosamente. En breve, un miembro de nuestro equipo se pondrá en contacto contigo para confirmar tu reserva y proporcionarte todos los detalles.</p>
+                    <div id="paypalReceiptBox" style="display:none;"></div>
                     <button class="bk-success-btn" onclick="go('home')" data-lang-es="Volver al Inicio" data-lang-en="Back to Home">Volver al Inicio</button>
                 </div>
             </div>
@@ -4683,6 +4701,24 @@
             });
             var data = await resp.json();
             if (data && data.approval_url) {
+                try {
+                    localStorage.setItem('keplead_last_paypal_receipt', JSON.stringify({
+                        brand_name: data.brand_name || 'Glamping Anasazi',
+                        deal_id: data.deal_id || '',
+                        order_id: data.order_id || '',
+                        invoice_id: data.invoice_id || '',
+                        name: payload.name,
+                        phone: payload.phone,
+                        accommodation: payload.accommodation,
+                        checkin: payload.checkin,
+                        checkout: payload.checkout,
+                        nights: payload.nights,
+                        guests: payload.guests,
+                        amount: data.amount || payload.amount,
+                        currency: data.currency || payload.currency,
+                        created_at: new Date().toISOString()
+                    }));
+                } catch (storageErr) {}
                 window.location.href = data.approval_url;
                 return;
             }
@@ -4813,20 +4849,88 @@
         bkGoStep('success');
     }
 
+    function downloadReceiptFile(rec) {
+        var html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Comprobante de Reserva #' + (rec.deal_id || '') + '</title>' +
+            '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;padding:32px;color:#0f172a}.card{max-width:560px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px}.badge{display:inline-block;background:#dcfce7;color:#166534;padding:5px 12px;border-radius:999px;font-weight:700;font-size:12px}h1{font-size:22px;margin:12px 0 6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:16px 0;margin:16px 0}.lbl{font-size:11px;color:#64748b;text-transform:uppercase}.val{font-size:14px;font-weight:600}.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#166534}</style></head><body>' +
+            '<div class="card"><span class="badge">PAGO CONFIRMADO CON PAYPAL</span><h1>' + (rec.brand_name || 'Glamping Anasazi') + '</h1><p style="color:#475569;font-size:14px">Comprobante oficial de reservación</p>' +
+            '<div class="grid"><div><div class="lbl">Reserva / Folio</div><div class="val">#' + (rec.deal_id || '-') + '</div></div>' +
+            '<div><div class="lbl">ID Factura / PayPal</div><div class="val">' + (rec.invoice_id || rec.order_id || '-') + '</div></div>' +
+            '<div><div class="lbl">Huésped</div><div class="val">' + (rec.name || 'Cliente') + '</div></div>' +
+            '<div><div class="lbl">WhatsApp</div><div class="val">' + (rec.phone || '-') + '</div></div>' +
+            '<div><div class="lbl">Alojamiento</div><div class="val">' + (rec.accommodation || '-') + '</div></div>' +
+            '<div><div class="lbl">Estancia</div><div class="val">' + (rec.checkin || '-') + ' → ' + (rec.checkout || '-') + ' (' + (rec.nights || 1) + ' noches)</div></div></div>' +
+            '<div class="tot"><span>Total Pagado</span><span>$' + Number(rec.amount || 0).toLocaleString() + ' ' + (rec.currency || 'MXN') + '</span></div>' +
+            '<p style="margin-top:18px;font-size:12px;color:#64748b">Emitido: ' + new Date(rec.created_at || Date.now()).toLocaleString('es-MX') + '</p></div></body></html>';
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Comprobante_Reserva_' + (rec.deal_id || 'PayPal') + '.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    }
+
     function showPayPalStatusBanner() {
         var params = new URLSearchParams(window.location.search);
         var status = params.get('paypal_status');
         var dealId = params.get('deal') || '';
+        var token = params.get('token') || '';
         if (!status) return;
-        var isOk = status === 'success';
+
+        if (status === 'success') {
+            var rec = {};
+            try { rec = JSON.parse(localStorage.getItem('keplead_last_paypal_receipt') || '{}') || {}; } catch (e) {}
+            if (dealId) rec.deal_id = dealId;
+            if (token && !rec.order_id) rec.order_id = token;
+
+            go('booking');
+            document.querySelectorAll('.bk-step-panel').forEach(function(p){ p.classList.remove('on'); });
+            var successPanel = document.getElementById('bk-panel-success');
+            if (successPanel) successPanel.classList.add('on');
+            var stepsBar = document.querySelector('.bk-steps');
+            if (stepsBar) stepsBar.style.display = 'none';
+
+            var titleEl = document.getElementById('bkSuccessTitle');
+            var msgEl = document.getElementById('bkSuccessMsg');
+            var boxEl = document.getElementById('paypalReceiptBox');
+            if (titleEl) titleEl.textContent = L === 'es' ? '¡Pago Confirmado y Reserva Registrada!' : 'Payment Confirmed & Booking Registered!';
+            if (msgEl) msgEl.textContent = L === 'es'
+                ? 'Tu pago vía PayPal fue procesado con éxito. También recibirás los detalles de bienvenida en tu WhatsApp.'
+                : 'Your PayPal payment was processed successfully. You will also receive welcome details on WhatsApp.';
+            if (boxEl) {
+                boxEl.style.display = 'block';
+                var amountTxt = rec.amount ? ('$' + Number(rec.amount).toLocaleString() + ' ' + (rec.currency || 'MXN')) : 'Confirmado';
+                boxEl.innerHTML = '<div class="receipt-card">' +
+                    '<span class="receipt-badge">✅ PAGO CONFIRMADO · PAYPAL</span>' +
+                    '<div style="font-size:1.1rem;font-weight:700;color:#0f172a;">' + (rec.brand_name || 'Glamping Anasazi') + '</div>' +
+                    '<div class="receipt-grid">' +
+                        '<div><div class="receipt-item-label">Folio de Reserva</div><div class="receipt-item-val">#' + (rec.deal_id || '-') + '</div></div>' +
+                        '<div><div class="receipt-item-label">Referencia PayPal</div><div class="receipt-item-val">' + (rec.invoice_id || rec.order_id || '-') + '</div></div>' +
+                        '<div><div class="receipt-item-label">Huésped</div><div class="receipt-item-val">' + (rec.name || 'Cliente') + '</div></div>' +
+                        '<div><div class="receipt-item-label">WhatsApp</div><div class="receipt-item-val">' + (rec.phone || '-') + '</div></div>' +
+                        '<div><div class="receipt-item-label">Alojamiento</div><div class="receipt-item-val">' + (rec.accommodation || 'Glamping Anasazi') + '</div></div>' +
+                        '<div><div class="receipt-item-label">Fechas</div><div class="receipt-item-val">' + (rec.checkin || '-') + ' → ' + (rec.checkout || '-') + '</div></div>' +
+                    '</div>' +
+                    '<div class="receipt-total-row"><span>Total Pagado</span><span>' + amountTxt + '</span></div>' +
+                    '<div class="receipt-actions">' +
+                        '<button type="button" class="receipt-btn receipt-btn-print" onclick="window.print()">🖨️ ' + (L === 'es' ? 'Imprimir / Guardar PDF' : 'Print / Save PDF') + '</button>' +
+                        '<button type="button" class="receipt-btn receipt-btn-dl" id="btnDownloadReceipt">⬇️ ' + (L === 'es' ? 'Descargar Comprobante' : 'Download Receipt') + '</button>' +
+                    '</div>' +
+                '</div>';
+                var dlBtn = document.getElementById('btnDownloadReceipt');
+                if (dlBtn) dlBtn.onclick = function() { downloadReceiptFile(rec); };
+            }
+            return;
+        }
+
         var existing = document.getElementById('paypalStatusBanner');
         if (existing) existing.remove();
         var banner = document.createElement('div');
         banner.id = 'paypalStatusBanner';
-        banner.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99999;max-width:92vw;width:560px;padding:14px 44px 14px 18px;border-radius:14px;font-family:inherit;font-size:0.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,0.22);' + (isOk ? 'background:#166534;color:#ffffff;border:1px solid #22c55e;' : 'background:#78350f;color:#fef3c7;border:1px solid #f59e0b;');
-        banner.textContent = isOk
-            ? ('✅ ¡Pago con PayPal recibido! Tu reserva' + (dealId ? ' #' + dealId : '') + ' quedó registrada y recibirás confirmación por WhatsApp.')
-            : '⚠️ Pago con PayPal cancelado. Puedes intentar nuevamente o elegir Transferencia SPEI.';
+        banner.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99999;max-width:92vw;width:560px;padding:14px 44px 14px 18px;border-radius:14px;font-family:inherit;font-size:0.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,0.22);background:#78350f;color:#fef3c7;border:1px solid #f59e0b;';
+        banner.textContent = '⚠️ Pago con PayPal cancelado. Puedes intentar nuevamente o elegir Transferencia SPEI.';
         var closeBtn = document.createElement('button');
         closeBtn.type = 'button';
         closeBtn.innerHTML = '&times;';
